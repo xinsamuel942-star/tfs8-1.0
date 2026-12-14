@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="法语专八语法专项主讲助教 · 单文件工作台">
+<title>法语专八语法专项主讲助教 · 工作台</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#1b2430;--muted:#637083;--line:#e3e8f0;--brand:#1f4fd8;--soft:#eaf0ff;--accent:#c0392b;--ok:#0f8a5f;--warn:#b26a00;--shadow:0 2px 12px rgba(27,36,48,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.7}
+[hidden]{display:none!important}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{background:var(--brand);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;padding:4px 9px;border-radius:6px}
+.brand-text{font-weight:700;font-size:16px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;white-space:nowrap;font-size:14px}
+.nav button:hover{background:var(--soft);color:var(--brand)}
+.nav button[aria-current="page"]{background:var(--brand);color:#fff;font-weight:600}
+.banner{max-width:1120px;margin:12px auto 0;padding:9px 16px;background:#fff7e8;border:1px solid #f2d9a8;color:#8a5a00;border-radius:10px;font-size:13px}
+.main{max-width:1120px;margin:0 auto;padding:20px 16px 44px;min-height:62vh}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}h4{font-size:14px;margin:12px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}.tiny{font-size:12px}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.split{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:9px;font-size:14px;line-height:1.4}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn-primary:hover{background:#163eb0;color:#fff}
+.btn-danger{color:var(--accent);border-color:#f0c9c4}
+.btn-sm{padding:5px 10px;font-size:13px}
+.btn[disabled],.btn.locked{opacity:.5;cursor:not-allowed;background:#eef1f6;color:#8b95a5;border-color:#e3e8f0}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--brand)}
+.badge.warn{background:#fff4e5;color:var(--warn);border-color:#f2d9a8}
+.badge.ok{background:#e7f7f0;color:var(--ok);border-color:#bfe8d6}
+.badge.gray{background:#f1f3f7;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:#f1f4fa;color:#4a5a72;margin-right:6px}
+.chip{display:inline-block;padding:4px 10px;border-radius:8px;font-size:13px;border:1px solid var(--line);background:#fff}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.anchor-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.anchor-bar button{font-size:12px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.anchor-bar button.on{background:#e7f7f0;border-color:#bfe8d6;color:var(--ok);font-weight:600}
+.section{scroll-margin-top:132px;border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+.sec-no{background:var(--brand);color:#fff;width:24px;height:24px;border-radius:7px;text-align:center;line-height:24px;font-size:13px;font-weight:700;flex:none}
+.li{padding-left:16px;position:relative;margin:5px 0}
+.li:before{content:"•";position:absolute;left:2px;color:var(--brand)}
+.note-box{background:#f7f9fe;border-left:4px solid var(--brand);border-radius:0 9px 9px 0;padding:10px 14px;margin:12px 0}
+.note-box.warnbox{background:#fff8f2;border-left-color:var(--warn)}
+.steps{margin:6px 0;padding-left:22px}
+.steps li{margin:4px 0}
+.tbl-wrap{overflow-x:auto;margin:10px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+.tbl caption{text-align:left;font-weight:700;margin-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#f3f6fd;font-weight:600}
+.tbl tr:nth-child(even) td{background:#fbfcfe}
+.ex-card{border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0;background:#fff}
+.ex-fr{font-size:17px;font-weight:600;color:#12235a;margin-bottom:4px}
+.ex-line{font-size:13px;color:#42506a;margin:3px 0}
+.speak-btn{font-size:12px;padding:4px 10px;border-radius:7px;border:1px solid var(--brand);background:var(--soft);color:var(--brand)}
+.res-card{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}
+.res-card h4{margin:0 0 4px;font-size:15px}
+.state{padding:28px 16px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:#fff}
+.state.error{color:var(--accent);border-color:#f0c9c4;background:#fff7f6}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.field label{font-size:13px;font-weight:600}
+textarea,select,input[type="text"]{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical;line-height:1.6}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:#fff}
+.q-opts{display:grid;gap:8px;margin:10px 0}
+.q-opt{text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px}
+.q-opt.sel{border-color:var(--brand);background:var(--soft)}
+.q-opt.right{border-color:var(--ok);background:#e7f7f0}
+.q-opt.wrong{border-color:var(--accent);background:#fdeceb}
+.answer-box{background:#f7f9fe;border-left:4px solid var(--ok);padding:10px 12px;border-radius:0 9px 9px 0;margin-top:8px;font-size:14px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat-num{font-size:24px;font-weight:700;color:var(--brand)}
+.bar{height:9px;background:#edf1f8;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar span{display:block;height:100%;background:var(--brand)}
+.footer{border-top:1px solid var(--line);background:#fff;padding:16px;color:var(--muted);font-size:12px;text-align:center}
+.toast{position:fixed;right:18px;bottom:18px;z-index:90;background:#1b2430;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:340px;font-size:14px}
+.toast.warn{background:#a86200}.toast.err{background:#b02a20}.toast.ok{background:#0f7a54}
+.loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 24px;box-shadow:var(--shadow);font-weight:600}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;border-radius:14px;padding:20px;max-width:520px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.24)}
+.modal-box h3{margin-top:0}
+@media(max-width:820px){.split{grid-template-columns:1fr}.main{padding:14px 12px 32px}.card{padding:14px}.brand-text{font-size:14px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark">FR8</span><span class="brand-text">法语专八语法专项主讲助教 · 核心工作台</span></div>
+    <nav id="nav" class="nav" role="navigation" aria-label="一级模块导航"></nav>
+  </div>
+</header>
+<div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+<main id="main" class="main" tabindex="-1" aria-live="polite"></main>
+<footer class="footer">参考权威资料：马晓宏《法语》、毛意忠《法语语法》、语法点点通、语法渐进、索邦语法参考 · 全部知识点对标法语专八考试大纲 · 本工作台不设独立单词背诵与全套变位默写流程</footer>
+<div id="loading" class="loading" hidden>加载中</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" type="button" data-act="modal-cancel">取消</button>
+      <button class="btn btn-primary" type="button" id="modalOk" data-act="modal-ok">确认</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" hidden aria-label="导入数据文件">
+<script>
+(function(){
+'use strict';
+
+/* ==================== 常量与固定体系 ==================== */
+var SCHEMA_VERSION = 1;
+var KEY = {notes:'notes', mistakes:'grammarMistakes', unlocked:'unlockedGrammarTopics', practice:'practiceRecords', study:'studyProgress', version:'schemaVersion'};
+var SECTION4 = {A:'【构成方式】',B:'【形式与用法条件】',C:'【结构公式】',D:'【排列/配合规则】',E:'【搭配清单】'};
+var SECTION_NAMES = ['通俗解读','标准规则','变位指引','','例句 + 逐句解析','专八高频考点 + 易错预警','横向对比表'];
+var CATEGORIES = [
+  {id:'A',name:'时态',desc:'时态辨析、复合时态、时态配合、间接引语'},
+  {id:'B',name:'语式',desc:'虚拟式、条件式、命令式、不定式、语态'},
+  {id:'C',name:'句子结构',desc:'关系从句、宾语从句、状语从句、疑问、否定、强调'},
+  {id:'D',name:'词法配合',desc:'冠词系统、代词系统、性数配合、比较级最高级、分词与副动词'},
+  {id:'E',name:'介词与搭配',desc:'介词与介词短语、动词介词固定搭配、介词后接不定式'}
+];
+var CAT_NAME = {A:'时态',B:'语式',C:'句子结构',D:'词法配合',E:'介词与搭配'};
+var CAUSES = {
+  A:['时态选错','助动词选错','性数配合错误','时态配合错误'],
+  B:['虚拟式误用','条件式误用','假设句式混淆','虚拟条件分不清'],
+  C:['关系代词选错','强调结构 qui、que 混淆','倒装误用','被动配合错误','疑问结构错误'],
+  D:['代词位置错误','代词类型选错','现在分词与副动词混淆','形容词配合错误','冠词误用'],
+  E:['介词选错','动词介词搭配错误','介词后接不定式错误']
+};
+var RES_CATS = ['法语专八真题讲解','语法专项精讲','专八写作技巧','改错专项训练','长难句分析','翻译技巧课'];
+var NAV = [
+  {view:'catalog',label:'语法目录与知识点学习'},
+  {view:'video',label:'视频资源库'},
+  {view:'practice',label:'语法练习中心'},
+  {view:'mistakes',label:'错题本与易错汇总'},
+  {view:'notes',label:'康奈尔笔记中心'},
+  {view:'progress',label:'学习进度与解锁'},
+  {view:'settings',label:'设置与数据管理'}
+];
+var REF_BOOKS = '马晓宏《法语》、毛意忠《法语语法》、语法点点通、语法渐进、索邦语法参考';
+
+/* ==================== 语法知识点数据（7 段固定结构） ==================== */
+var RAW_POINTS = [
+{
+ id:'A001-passe-compose',cat:'A',title:'复合过去时 passé composé',level:'输出必考',
+ intro:'已完成的过去动作，专八改错与翻译的高频输出点。',
+ s1:['把过去的事想成一张已经拍完的照片：动作发生过了、结束了，照片贴在相册里，与现在不再牵扯。','极简入门例句：J\'ai mangé une pomme.（我吃了一个苹果。）','生活化类比：未完成过去时是当时正在播放的录像，复合过去时是按下快门的一张照片。'],
+ s2:['复合过去时由助动词 avoir 或 être 的直陈式现在时加过去分词构成，表示与现在无关联的、已完成、一次性或按时间顺序推进的动作。','多数及物动词与部分不及物动词用 avoir；表示位移或状态变化的少数不及物动词与全部代词式动词用 être。','以 être 为助动词时，过去分词与主语进行性数配合；以 avoir 为助动词时，若存在前置直接宾语，过去分词与该前置直接宾语配合。'],
+ s3:['关联变位形式：avoir / être 的直陈式现在时；第一组、第二组、第三组动词的过去分词；代词式动词的配合形式。','跳转指引：系统学习助动词变位与过去分词构成，请切换到【动词变位工作台】的直陈式现在时与过去分词板块；集中背单词请切换到【单词工作台】。本工作台只在语法讲解中配套引用变位素材。'],
+ s4:['公式：主语 + avoir / être（直陈式现在时）+ 过去分词 + 其他成分。','过去分词：第一组 -er 变 -é；第二组 -ir 变 -i；第三组不规则需逐个记忆（pris, fait, vu, écrit）。','être 作助动词：过去分词与主语性数配合，如 elle est partie / ils sont partis。','avoir 作助动词且有前置直接宾语：La lettre que j\'ai écrite，écrite 与前置直接宾语 la lettre 配合。','否定与倒装：ne 加 pas 包住助动词（Je n\'ai pas fini）；倒装疑问时助动词提前（Avez-vous fini ?）。'],
+ ex:[
+  {fr:'Hier, elle a fini son mémoire avant la soutenance.',zh:'昨天，她在答辩前完成了论文。',struct:'a fini = avoir 直陈式现在时 + finir 过去分词；Hier 与 avant la soutenance 为完成性时间标志。',types:['阅读','翻译'],source:'模拟句/待核验',level:'输出必考'},
+  {fr:'Les lettres que j\'ai écrites ont été envoyées.',zh:'我写的那些信已经被寄出了。',struct:'que 引导关系从句，先行词 Les lettres 作前置直接宾语，故 écrites 配合；ont été envoyées 为被动态复合过去时。',types:['改错','翻译'],source:'模拟句/待核验',level:'输出必考'}
+ ],
+ s6:['专八高频考点：与未完成过去时的叙事层次辨析、être 与 avoir 的助动词选择、前置直接宾语配合，集中出现在改错与语法选择题。','易错预警：看到 hier、soudain、une fois、puis 优先考虑完成体；看到 souvent、autrefois、pendant que 优先考虑描写体。','易错预警：代词式动词一律用 être，但 se laver les mains 一类结构中 les mains 是直接宾语且在后，过去分词不配合。'],
+ cmp:{title:'复合过去时 vs 未完成过去时',head:['对比维度','复合过去时 passé composé','未完成过去时 imparfait'],rows:[['核心体貌','完成、点状、推进情节','进行、习惯、描写背景'],['典型信号','hier, soudain, une fois, puis','souvent, toujours, autrefois, pendant que'],['例句对照','J\'ai lu ce roman hier.','Je lisais quand il est entré.'],['专八丢分点','与描写体混用，叙事层次错乱','该用完成体时误用描写体']]},
+ composite:'时态 + 前置直接宾语配合：改错题常把复合过去时与关系从句或代词前置宾语叠加考察，判断顺序为先定助动词，再找前置直接宾语。'
+},
+{
+ id:'A002-imparfait',cat:'A',title:'未完成过去时 imparfait',level:'识别考点',
+ intro:'背景描写与习惯性动作，阅读长难句识别高频。',
+ s1:['像一段旧录像或背景音乐：不强调开始与结束，只说当时是那样、过去常常那样。','极简入门例句：Je lisais quand il est entré.（他进来时我正在读书。）'],
+ s2:['未完成过去时是直陈式的一种过去时态，表示正在进行、习惯重复、状态描写或与另一过去动作同时发生的背景。','由直陈式现在时第一人称复数形式去掉 -ons 得到词干，加 -ais, -ais, -ait, -ions, -iez, -aient；être 使用特殊词干 ét-。'],
+ s3:['关联变位形式：直陈式现在时 nous 人称词干、未完成过去时六个人称词尾、être 的特殊词干。','跳转指引：系统记忆词尾请切换到【动词变位工作台】直陈式未完成过去时板块，本工作台不设变位默写刷题。'],
+ s4:['公式：nous 形式词干 + -ais / -ais / -ait / -ions / -iez / -aient。','唯一例外：être 取 ét- 词干，得 j\'étais, tu étais, il était, nous étions, vous étiez, ils étaient。','与复合过去时同现：imparfait 铺背景，passé composé 推进事件。'],
+ ex:[{fr:'Quand j\'étais à Paris, je lisais chaque soir au café.',zh:'我在巴黎时，每晚都在咖啡馆读书。',struct:'étais 为 être 特殊词干加词尾；lisais 与 chaque soir 构成习惯性重复；quand 从句铺背景。',types:['阅读','翻译'],source:'模拟句/待核验',level:'识别考点'}],
+ s6:['专八高频考点：叙事层次判断、与复合过去时同现时的时间关系、间接引语中的时态后移。','易错预警：pendant que 与 quand 引导的背景多用未完成过去时，soudain 与 tout à coup 后的事件用复合过去时。'],
+ cmp:{title:'未完成过去时 vs 复合过去时（叙事层次）',head:['维度','未完成过去时','复合过去时'],rows:[['功能','背景、习惯、进行','事件、结果、推进'],['时间感','开放、未封闭','封闭、已完成'],['例句','Il pleuvait quand je suis sorti.','Je suis sorti à huit heures.']]},
+ composite:'时态 + 时间状语从句：先判断主句体貌，再定 quand / pendant que 从句时态，避免整句时态一刀切。'
+},
+{
+ id:'A005-concordance',cat:'A',title:'时态配合与间接引语 concordance des temps',level:'输出必考',
+ intro:'主从句时态呼应，翻译与改错的综合性难点。',
+ s1:['像给一句话调时钟：主句的时间基准变了，从句的时间也要跟着一起拨。','极简入门例句：Il a dit qu\'il partirait le lendemain.（他说他第二天会走。）'],
+ s2:['主句为过去时态时，从句动词须按同时、先前、之后三种时间关系作相应调整：同时用未完成过去时，先于主句用愈过去时，后于主句用条件式表示过去将来。','间接引语中，直接引语的现在时改为未完成过去时，复合过去时改为愈过去时，简单将来时改为条件式现在时；时间状语与人称同步转换。'],
+ s3:['关联变位形式：未完成过去时、愈过去时（助动词未完成过去时 + 过去分词）、条件式现在时词尾。','跳转指引：请切换到【动词变位工作台】对应板块复习三种形式的变位，本工作台只讲配合逻辑。'],
+ s4:['公式：过去时主句 + que + 从句时态（同时 imparfait / 先前 plus-que-parfait / 之后 conditionnel présent）。','直接引语转间接引语：Il dit : « Je pars » 变 Il a dit qu\'il partait。','时间状语转换：aujourd\'hui 变 ce jour-là，demain 变 le lendemain，hier 变 la veille。'],
+ ex:[{fr:'Il a dit qu\'il avait déjà envoyé le dossier la veille.',zh:'他说他前一天已经把材料寄出了。',struct:'a dit 为过去时主句；avait envoyé 为愈过去时表示先于主句；la veille 对应直接引语的 hier。',types:['改错','翻译'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：间接引语改写、主句过去时后的从句时态、时间状语同步转换，翻译与改错高频丢分。','易错预警：不要保留直接引语的现在时或将来时，也不要漏改时间状语与人称。'],
+ steps:['第一步：定位主句动词，确认是现在时还是过去时。','第二步：若主句为过去时，判断从句动作与主句是同时、先前还是之后。','第三步：按同时用未完成过去时、先前用愈过去时、之后用条件式现在时选定从句时态。','第四步：同步改写人称、时间状语与指示词。','第五步：回读核对，确认没有残留直接引语痕迹。'],
+ cmp:{title:'直接引语 vs 间接引语',head:['维度','直接引语','间接引语'],rows:[['标点与引导','引号与冒号','que 引导宾语从句'],['时态','Je pars demain.','Il a dit qu\'il partait le lendemain.'],['时间状语','demain / hier / aujourd\'hui','le lendemain / la veille / ce jour-là']]}
+},
+{
+ id:'B001-subjonctif',cat:'B',title:'虚拟式 subjonctif',level:'输出必考',
+ intro:'主观、必要、情感与不确定，专八语法选择题必考。',
+ s1:['像给句子加一层主观滤镜：不是陈述事实，而是说希望、要求、怀疑、情绪。','极简入门例句：Il faut que tu sois là.（你必须到场。）'],
+ s2:['虚拟式用于表示愿望、命令、必要、情感、怀疑、不确定等主观态度，多出现在 que 引导的宾语从句以及特定连词引导的状语从句中。','触发条件为主句表达意志或判断的动词与短语（vouloir, falloir, souhaiter, avoir peur, il est important que）以及 bien que, avant que, pour que, à condition que 等连词。'],
+ s3:['关联变位形式：虚拟式现在时六个人称词尾、être 与 avoir 的不规则虚拟式词干、虚拟式过去时（助动词虚拟式 + 过去分词）。','跳转指引：请切换到【动词变位工作台】虚拟式现在时板块系统记忆词干与词尾。'],
+ s4:['触发结构：主句（意志 / 情绪 / 判断）+ que + 从句主语 + 虚拟式现在时。','常见不规则：que je sois, que tu sois, qu\'il soit；que j\'aie, que tu aies, qu\'il ait；que je fasse, que j\'aille, que je puisse。','avant que 后接虚拟式且常带 ne  explétif；après que 后接直陈式，属专八经典陷阱。','bien que, quoique, pour que, sans que, à condition que 一律接虚拟式。'],
+ ex:[{fr:'Bien qu\'il soit tard, elle insiste pour que nous finissions la lecture.',zh:'尽管天色已晚，她仍坚持要我们读完。',struct:'Bien que 引导让步状语从句接虚拟式 soit；pour que 引导目的从句接虚拟式 finissions。',types:['改错','语法选择'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：触发词识别、après que 与 avant que 的语式对立、虚拟式与条件式混用。','易错预警：il semble que 表确定判断时用直陈式，il faut que 与 bien que 必须用虚拟式；不要把 si 从句写成虚拟式。'],
+ cmp:{title:'虚拟式 vs 条件式',head:['维度','虚拟式 subjonctif','条件式 conditionnel'],rows:[['核心语义','主观、必要、不确定','假设结果、委婉、推测'],['典型触发','il faut que, bien que, pour que','si + imparfait, au cas où, 委婉请求'],['例句','Il faut que vous soyez à l\'heure.','Si j\'avais le temps, je lirais ce livre.'],['专八丢分点','该用虚拟式却写直陈式','把虚拟式误用于 si 从句']]},
+ composite:'虚拟式 + 状语从句：先识别连词类别（让步 / 目的 / 时间），再判断语式，最后检查主从句时态呼应。'
+},
+{
+ id:'B002-conditionnel',cat:'B',title:'条件式与假设句式 conditionnel',level:'输出必考',
+ intro:'si 假设句、委婉表达与过去推测，写作提分点。',
+ s1:['像给动作加上一层假如：事情不一定发生，只是设想它会怎样。','极简入门例句：Si j\'avais le temps, je voyagerais.（假如我有时间，我会去旅行。）'],
+ s2:['条件式现在时由简单将来时词干加未完成过去时词尾构成，表示假设结果、委婉语气、愿望与不确定信息。','si 引导的假设从句中不用条件式：si + 现在时配简单将来时，si + 未完成过去时配条件式现在时，si + 愈过去时配条件式过去时。'],
+ s3:['关联变位形式：简单将来时词干、未完成过去时词尾、条件式过去时（条件式助动词 + 过去分词）。','跳转指引：请切换到【动词变位工作台】条件式现在时板块复习不规则词干。'],
+ s4:['结构：Si + 主语 + 直陈式（现在 / 未完成过去 / 愈过去），主句 + 条件式（现在 / 现在 / 过去）。','条件式过去时：aurais / serais + 过去分词，表示与过去事实相反的假设结果。','委婉用法：Je voudrais, pourriez-vous, on dirait 不依赖 si 从句。'],
+ ex:[{fr:'Si elle avait su, elle aurait refusé cette proposition.',zh:'假如她当时知道，她会拒绝这个提议。',struct:'avait su 为愈过去时；aurait refusé 为条件式过去时，构成与过去事实相反的假设。',types:['改错','翻译'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：三种 si 句式的配对、条件式过去时配合、与虚拟式的语式区分。','易错预警：si 从句绝不出现条件式；不要把 au cas où 与 si 的搭配混用。'],
+ cmp:{title:'si 假设三式对照',head:['假设类型','si 从句','主句'],rows:[['现实可能','si + 现在时','简单将来时'],['与现在相反','si + 未完成过去时','条件式现在时'],['与过去相反','si + 愈过去时','条件式过去时']]},
+ composite:'条件式 + 时态配合：先定假设时间层次，再选从句时态，最后核对主句条件式形式与过去分词配合。'
+},
+{
+ id:'C001-relative',cat:'C',title:'关系从句与关系代词',level:'输出必考',
+ intro:'qui / que / dont / où 与 ce qui / ce que，长难句与改错核心。',
+ s1:['像给名词挂一个说明牌：牌子由关系代词引出，牌子的角色决定用哪个词。','极简入门例句：La femme qui parle est ma voisine.（正在说话的那位女士是我邻居。）'],
+ s2:['qui 作从句主语，que 作从句直接宾语，dont 表示 de 引导的补语，où 表示地点或时间；先行词为泛指或整句时用 ce qui / ce que / ce dont。','关系代词后的从句动词需与真正的主语一致；que 后接从句主语且前置直接宾语存在时，复合时态过去分词须配合。'],
+ s3:['关联变位形式：关系从句中的直陈式与虚拟式现在时、含 que 前置宾语的复合时态过去分词配合。','跳转指引：请切换到【动词变位工作台】复合时态板块复习配合形式。'],
+ s4:['公式：先行词 + qui + 动词（qui 作主语）。','公式：先行词 + que + 从句主语 + 动词（que 作直接宾语）。','公式：先行词 + dont + 从句主语 + 动词（对应 de + 名词）。','公式：先行词 + où + 从句（地点 / 时间）；无先行词时用 ce qui / ce que 引导。','强调结构与关系代词区分：c\'est + 成分 + qui 强调主语，c\'est + 成分 + que 强调宾语。'],
+ ex:[{fr:'La femme qui parle à la réception est notre directrice.',zh:'在接待处说话的那位女士是我们的经理。',struct:'qui 作 parle 的主语；est 与主句主语 La femme 一致；à la réception 为地点状语。',types:['阅读','改错'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：qui 与 que 混淆、ce qui 与 ce que 混淆、强调结构 qui 与 que 混淆、dont 与 duquel 的选择。','易错预警：判断关系代词看它在从句中充当的成分，不看先行词是中译的主语还是宾语。'],
+ cmp:{title:'qui vs que vs ce qui vs ce que',head:['形式','从句中成分','先行词','例句'],rows:[['qui','主语','有','L\'homme qui vient.'],['que','直接宾语','有','Le livre que je lis.'],['ce qui','主语','无（泛指 / 整句）','Ce qui m\'étonne, c\'est son calme.'],['ce que','直接宾语','无（泛指 / 整句）','Je sais ce que tu veux.']]},
+ composite:'关系从句 + 时态配合：确定关系代词后再检查从句时态与 que 前置宾语引发的过去分词配合。'
+},
+{
+ id:'C004-interrogation',cat:'C',title:'疑问结构、倒装与否定结构',level:'识别考点',
+ intro:'疑问倒装、ne 系列否定与逻辑连接词，阅读与改错常见。',
+ s1:['像把陈述句换成提问姿势：可以抬高语调，可以把动词提前，也可以加 est-ce que。','极简入门例句：Venez-vous ce soir ?（您今晚来吗？）'],
+ s2:['疑问结构分三类：语调疑问、est-ce que 疑问、主语与动词倒装疑问；倒装时人称代词与动词间加连字符，第三人称单数需插入 -t-。','否定结构以 ne 与 pas / plus / jamais / rien / personne 等构成；ne 与 pas 包住变位动词，复合时态中包住助动词。'],
+ s3:['关联变位形式：直陈式现在时与复合时态的倒装形式、命令式与代词倒装语序。','跳转指引：请切换到【动词变位工作台】直陈式现在时板块核对倒装所需人称形式。'],
+ s4:['公式：Est-ce que + 主语 + 动词 + 其他成分 ?','公式：动词 + 连字符 + 主语人称代词 + 其他成分 ?（Parlez-vous français ?）','公式：ne + 变位动词（或助动词）+ pas / plus / jamais + 其他成分。','否定疑问倒装：Ne comprenez-vous pas la consigne ?','强调与逻辑连接词：c\'est + 成分 + qui / que 与 donc, pourtant, ainsi, en revanche 在句中位置固定。'],
+ ex:[{fr:'Ne comprenez-vous pas la consigne donnée hier ?',zh:'您没看懂昨天给出的说明吗？',struct:'Ne 与 pas 包住变位动词 comprenez；vous 与动词倒装；donnée 与 consigne 性数配合。',types:['改错','阅读'],source:'模拟句/待核验',level:'识别考点'}],
+ s6:['专八高频考点：倒装时的 -t- 插入、复合时态否定位置、ne 与 personne / rien 的位置、逻辑连接词误用。','易错预警：ne 与 personne 结构中 personne 位于过去分词之后；不要把 pas 与 jamais 叠加使用。'],
+ cmp:{title:'三种疑问结构对照',head:['结构','语序','语体'],rows:[['语调疑问','主语 + 动词 + 问号','口语'],['est-ce que','Est-ce que + 主语 + 动词','中性通用'],['倒装疑问','动词 + 连字符 + 主语','书面、专八常考']]},
+ composite:'疑问结构 + 否定 + 配合：先搭倒装骨架，再放入 ne 系列否定，最后检查过去分词与形容词配合。'
+},
+{
+ id:'D004-en-y',cat:'D',title:'代词 en 与 y',level:'输出必考',
+ intro:'代词位置、类型与配合，改错高频。',
+ s1:['en 像替身演员替掉「de + 名词」或数量，y 替掉「à + 地点 / 事物」。','极简入门例句：J\'en parle souvent. / J\'y vais demain.'],
+ s2:['en 替代由 de 引出的补语、部分冠词引导的名词以及数量表达；y 替代 à 或 sur / dans 等引出的地点与事物补语。','两个代词同现时顺序固定：me / te / se / nous / vous 在前，随后 le / la / les，再 lui / leur，然后 y，最后 en；命令式肯定形中顺序另有调整且加连字符。'],
+ s3:['关联变位形式：代词式动词变位、命令式肯定形变位、复合时态中助动词与前置宾语的配合。','跳转指引：请切换到【动词变位工作台】命令式与代词式动词板块核对形式。'],
+ s4:['排列规则：主语 + me/te/se/nous/vous + le/la/les + lui/leur + y + en + 变位动词。','复合时态：代词置于助动词之前，过去分词与前置直接宾语配合。','en 与数量：Combien de livres ? J\'en ai trois.','y 与地点：Tu vas à la bibliothèque ? Oui, j\'y vais.','命令式肯定：Va-y ! / Donne-m\'en ! 否定形回到正常前置语序。'],
+ ex:[{fr:'Tu parles de ce film ? Oui, j\'en parle souvent avec mes amis.',zh:'你在聊这部电影吗？是的，我常和朋友聊起它。',struct:'parler de 要求 en；en 置于变位动词 parle 之前；avec mes amis 为伴随状语。',types:['改错','语法选择'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：en 与 y 类型混淆、代词排列顺序、命令式语序、代词位置错误。','易错预警：penser à + 人不用 y 而用重读人称代词；parler de + 人同样需谨慎。'],
+ cmp:{title:'en vs y',head:['维度','en','y'],rows:[['替代对象','de + 名词、数量、部分冠词名词','à + 事物、地点状语'],['典型动词','parler de, avoir besoin de, profiter de','aller à, penser à, s\'intéresser à'],['例句','J\'en ai trois.','J\'y vais demain.'],['排列顺序','多代词同现时排最后','排在 en 之前']]},
+ composite:'代词 + 动词介词搭配：先确认动词要求的介词，再决定 en 或 y，最后按排列规则放置。'
+},
+{
+ id:'D006-accord',cat:'D',title:'性数配合、冠词与分词副动词',level:'输出必考',
+ intro:'冠词系统、形容词配合、现在分词与副动词，改错重灾区。',
+ s1:['像给词语配对：名词的性别和数量会顺着句子传给形容词、冠词与过去分词。','极简入门例句：Une belle ville ancienne.（一座美丽的古城。）'],
+ s2:['定冠词、不定冠词与部分冠词按名词性数与语义选择；形容词与所修饰名词性数配合；以 avoir 为助动词的复合时态，过去分词与前置直接宾语配合。','现在分词表示修饰或同时动作且不变化，副动词由 en + 现在分词构成，作状语且主语必须与主句主语一致；两者不可互换。'],
+ s3:['关联变位形式：现在分词构成（nous 词干 + -ant）、副动词、复合时态过去分词。','跳转指引：请切换到【动词变位工作台】分词板块核对形式，本工作台不设变位默写。'],
+ s4:['配合规则：冠词 + 形容词 + 名词，三者性数一致。','配合规则：过去分词与前置直接宾语（关系代词 que、宾语代词、疑问形容词 + 名词）配合。','排列规则：副词通常置于变位动词之后、过去分词之前或之后视长度而定。','分词与副动词：un enfant obéissant（现在分词作形容词）/ En travaillant, on progresse（副动词作状语）。','比较级最高级：plus / moins / aussi + 形容词 + que；le / la / les plus + 形容词。'],
+ ex:[{fr:'Les fleurs qu\'elle a cueillies sont déjà fanées.',zh:'她摘下的那些花已经蔫了。',struct:'que 引导关系从句，先行词 Les fleurs 为前置直接宾语，cueillies 与之配合；fanées 与主语配合。',types:['改错','翻译'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：过去分词配合的四种前置宾语情形、冠词漏用与误用、现在分词与副动词混淆、形容词配合错误。','易错预警：副动词主语必须与主句主语一致，否则构成改错题经典错点。'],
+ cmp:{title:'现在分词 vs 副动词',head:['维度','现在分词 participe présent','副动词 gérondif'],rows:[['形式','nous 词干 + -ant','en + 现在分词'],['功能','修饰名词或作同位语','方式、时间、条件状语'],['性数变化','作形容词时配合，作分词时不变化','不变化'],['例句','une fille chantant dans la rue','En chantant, elle travaille.']]},
+ composite:'配合 + 关系从句：先找从句与前置宾语，再定冠词与形容词配合，最后核对分词形式。'
+},
+{
+ id:'E003-verbe-preposition',cat:'E',title:'动词与介词固定搭配',level:'输出必考',
+ intro:'动词 + 介词 + 不定式或名词，专八改错与词汇题重灾区。',
+ s1:['像固定插座：某些动词只认某一个插头介词，换一个就插不上。','极简入门例句：Je pense à mes amis. / Je parle de ce livre.'],
+ s2:['法语中大量动词要求固定介词引出宾语，介词选择由动词决定而非中文译义决定；介词后接动词时多用不定式，部分结构需先加 de 或 à。','介词短语与逻辑连接词共同承担句间关系表达，专八常把动词介词搭配与时态、语式叠加考察。'],
+ s3:['关联变位形式：动词不定式（第一组、第二组、第三组）、不定式过去时（après + 不定式过去时）。','跳转指引：请切换到【动词变位工作台】不定式板块复习形式；集中背单词请切换到【单词工作台】。'],
+ s4:['搭配清单：penser à, assister à, participer à, s\'intéresser à, parler de, profiter de, avoir besoin de, se souvenir de。','搭配清单：insister pour + 不定式, commencer par + 不定式, réussir à + 不定式, décider de + 不定式, empêcher quelqu\'un de + 不定式。','搭配清单：avant de + 不定式, après + 不定式过去时, pour / sans + 不定式, au lieu de + 不定式。','搭配清单：à 与 de 后接定冠词缩合：au, aux, du, des；地点介词 à, dans, en, sur, chez 各有分工。'],
+ ex:[{fr:'Elle insiste pour finir le travail aujourd\'hui.',zh:'她坚持要今天完成工作。',struct:'insister pour 为固定搭配；pour 后接不定式 finir；aujourd\'hui 为时间状语。',types:['改错','语法选择'],source:'模拟句/待核验',level:'输出必考'}],
+ s6:['专八高频考点：动词介词搭配错点、介词后接不定式错误、à 与 de 缩合冠词、介词选错。','易错预警：不要按中文「关于 / 对 / 向」直译介词，需逐词记忆动词要求的介词。'],
+ prep:[{right:'insister pour finir',wrong:'insister à finir',note:'insister 要求 pour 引出不定式'},{right:'réussir à comprendre',wrong:'réussir de comprendre',note:'réussir 要求 à'},{right:'avant de partir',wrong:'avant à partir',note:'avant 后接 de + 不定式'},{right:'se souvenir de ce jour',wrong:'se souvenir à ce jour',note:'se souvenir 要求 de'}],
+ cmp:{title:'à / de / pour 后接不定式对照',head:['介词','典型动词','例句'],rows:[['à','réussir, commencer, apprendre','Il réussit à résoudre le problème.'],['de','décider, essayer, empêcher','Elle décide de partir tôt.'],['pour','insister, être prêt','Il insiste pour venir.']]},
+ composite:'介词 + 语式 / 时态：先锁定动词要求的介词，再判断介词后是不定式还是名词，最后检查从句语式与时态。'
+}
+];
+
+/* ==================== 题目数据 ==================== */
+var QUESTIONS = [
+ {questionId:'Q001',primaryGrammarId:'A001-passe-compose',relatedGrammarIds:['A002-imparfait'],cat:'A',type:'语法选择',stem:'Hier, elle ____ son mémoire avant la soutenance.',options:['a fini','finissait','avait fini','finira'],answer:0,analysis:'Hier 与 avant la soutenance 指向已完成的点状动作，选复合过去时 a fini；finissait 是背景描写，avait fini 需要另一个过去参照点。',cause:'时态选错',level:'输出必考',composite:'时态 + 时间状语（先判时间标志，再定体貌）',difficulty:'中',source:'模拟题/待核验'},
+ {questionId:'Q002',primaryGrammarId:'A002-imparfait',relatedGrammarIds:['A001-passe-compose'],cat:'A',type:'语法选择',stem:'Quand je ____ , il est entré dans la salle.',options:['lisais','ai lu','lirai','avais lu'],answer:0,analysis:'quand 从句铺垫背景，与复合过去时 est entré 形成同时关系，故用未完成过去时 lisais。',cause:'时态选错',level:'识别考点',composite:'时态 + 时间状语从句叠加',difficulty:'易',source:'模拟题/待核验'},
+ {questionId:'Q003',primaryGrammarId:'A005-concordance',relatedGrammarIds:['B002-conditionnel'],cat:'A',type:'改错',stem:'Il a dit qu\'il ____ le lendemain.',options:['partirait','partira','est parti','part'],answer:0,analysis:'主句为过去时，从句表示之后发生的动作，须用条件式现在时表示过去将来；时间状语同步改为 le lendemain。',cause:'时态配合错误',level:'输出必考',composite:'时态配合 + 间接引语',difficulty:'难',source:'模拟题/待核验'},
+ {questionId:'Q004',primaryGrammarId:'B001-subjonctif',relatedGrammarIds:['A005-concordance'],cat:'B',type:'语法选择',stem:'Il faut que vous ____ à l\'heure.',options:['soyez','êtes','serez','étiez'],answer:0,analysis:'il faut que 表达必要性，从句必须用虚拟式现在时，être 的虚拟式为 soyez。',cause:'虚拟式误用',level:'输出必考',composite:'虚拟式 + 必要性宾语从句',difficulty:'易',source:'模拟题/待核验'},
+ {questionId:'Q005',primaryGrammarId:'B002-conditionnel',relatedGrammarIds:['A002-imparfait'],cat:'B',type:'语法选择',stem:'Si j\'avais le temps, je ____ ce livre.',options:['lirais','lirai','lisais','ai lu'],answer:0,analysis:'si + 未完成过去时要求主句用条件式现在时 lirais；si 从句内部绝不出现条件式。',cause:'虚拟条件分不清',level:'输出必考',composite:'条件式 + 假设句式',difficulty:'中',source:'模拟题/待核验'},
+ {questionId:'Q006',primaryGrammarId:'C001-relative',relatedGrammarIds:['D006-accord'],cat:'C',type:'语法选择',stem:'La femme ____ parle à la réception est notre directrice.',options:['qui','que','dont','où'],answer:0,analysis:'关系代词在从句中作 parle 的主语，故用 qui；que 作直接宾语，dont 对应 de，où 表地点时间。',cause:'关系代词选错',level:'输出必考',composite:'关系从句 + 主谓一致识别',difficulty:'中',source:'模拟题/待核验'},
+ {questionId:'Q007',primaryGrammarId:'D004-en-y',relatedGrammarIds:['E003-verbe-preposition'],cat:'D',type:'改错',stem:'Tu parles de ce film ? Oui, je ____ parle souvent.',options:['en','y','le','lui'],answer:0,analysis:'parler de 要求用 en 替代 de 引出的补语；y 对应 à 或地点，le 是直接宾语人称代词。',cause:'代词类型选错',level:'输出必考',composite:'代词 + 动词介词搭配',difficulty:'中',source:'模拟题/待核验'},
+ {questionId:'Q008',primaryGrammarId:'E003-verbe-preposition',relatedGrammarIds:['B001-subjonctif'],cat:'E',type:'语法选择',stem:'Elle insiste ____ finir le travail aujourd\'hui.',options:['pour','à','de','sur'],answer:0,analysis:'insister pour 为固定搭配，且 pour 后接不定式 finir；à 与 de 属于常见干扰项。',cause:'动词介词搭配错误',level:'输出必考',composite:'介词 + 不定式',difficulty:'易',source:'模拟题/待核验'}
+];
+var Q_MAP = {};
+var i, j;
+for(i=0;i<QUESTIONS.length;i++){Q_MAP[QUESTIONS[i].questionId]=QUESTIONS[i];}
+
+/* ==================== 视频资源库数据（全部为待核验占位卡片） ==================== */
+var RESOURCES = [
+ {resourceId:'R001',title:'法语专八真题讲解（资源位 · 链接待核验）',cat:'法语专八真题讲解',intro:'该分类暂未找到已核验的公开视频资源，保留资源位，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['A001-passe-compose','C001-relative'],examTypes:['语法选择','改错'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'},
+ {resourceId:'R002',title:'语法专项精讲（资源位 · 链接待核验）',cat:'语法专项精讲',intro:'面向时态体系与虚拟式的系统精讲资源位，尚未核验链接，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['A001-passe-compose','B001-subjonctif'],examTypes:['语法选择','阅读'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'},
+ {resourceId:'R003',title:'专八写作技巧（资源位 · 链接待核验）',cat:'专八写作技巧',intro:'写作中时态配合与逻辑连接词运用资源位，尚未核验链接，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['A005-concordance','B002-conditionnel'],examTypes:['写作'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'},
+ {resourceId:'R004',title:'改错专项训练（资源位 · 链接待核验）',cat:'改错专项训练',intro:'性数配合、介词搭配与代词位置错点复盘资源位，尚未核验链接，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['D006-accord','E003-verbe-preposition'],examTypes:['改错'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'},
+ {resourceId:'R005',title:'长难句分析（资源位 · 链接待核验）',cat:'长难句分析',intro:'关系从句与分词结构拆句资源位，尚未核验链接，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['C001-relative','C004-interrogation'],examTypes:['阅读','翻译'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'},
+ {resourceId:'R006',title:'翻译技巧课（资源位 · 链接待核验）',cat:'翻译技巧课',intro:'间接引语与时态配合的汉法转换资源位，尚未核验链接，不进行跳转。',platform:'待核验',link:'链接待核验',grammarIds:['A005-concordance','D004-en-y'],examTypes:['翻译'],difficulty:'待核验',duration:'待核验',reason:'预留优质资源位，待核验后补充推荐理由。',verifyStatus:'暂未找到已核验资源',verifyDate:'待核验'}
+];
+
+/* ==================== 本地存储（读写全部 try/catch，损坏回退） ==================== */
+var mem = {}, storageAvailable = true, corruptCount = 0;
+function lsGet(k){
+  try { return window.localStorage.getItem(k); }
+  catch(e){ storageAvailable=false; return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null; }
+}
+function lsSet(k,v){
+  try { window.localStorage.setItem(k,v); }
+  catch(e){ storageAvailable=false; mem[k]=v; }
+}
+function clone(v){ return JSON.parse(JSON.stringify(v)); }
+function readKey(k,def){
+  var raw = lsGet(k);
+  if(raw===null||raw==='') return clone(def);
+  try { var v=JSON.parse(raw); if(v===null||v===undefined) return clone(def); return v; }
+  catch(e){ corruptCount++; return clone(def); }
+}
+function emptyDB(){ return {notes:{},mistakes:[],unlocked:[],practice:[],study:{},version:SCHEMA_VERSION}; }
+var DB = emptyDB();
+function saveField(name){
+  var map = {notes:KEY.notes,mistakes:KEY.mistakes,unlocked:KEY.unlocked,practice:KEY.practice,study:KEY.study};
+  try { lsSet(map[name],JSON.stringify(DB[name])); }
+  catch(e){ storageAvailable=false; }
+}
+function saveAll(){ saveField('notes'); saveField('mistakes'); saveField('unlocked'); saveField('practice'); saveField('study'); try{ lsSet(KEY.version,JSON.stringify(SCHEMA_VERSION)); }catch(e){} }
+function seedMistakes(){
+  var t=Date.now(), d=86400000;
+  return [
+   {mistakeId:'M001',questionId:'Q001',grammarId:'A001-passe-compose',cat:'A',cause:'时态选错',userAnswer:1,correctAnswer:0,analysisSnapshot:Q_MAP['Q001'].analysis,errorTime:t-3*d,errorCount:2,lastErrorTime:t-2*d,reviewCount:1,nextReviewTime:t-d,mastery:'复习中'},
+   {mistakeId:'M002',questionId:'Q004',grammarId:'B001-subjonctif',cat:'B',cause:'虚拟式误用',userAnswer:1,correctAnswer:0,analysisSnapshot:Q_MAP['Q004'].analysis,errorTime:t-5*d,errorCount:1,lastErrorTime:t-5*d,reviewCount:0,nextReviewTime:t+d,mastery:'未掌握'}
+  ];
+}
+function loadDB(){
+  var ver = readKey(KEY.version,SCHEMA_VERSION);
+  if(ver!==SCHEMA_VERSION){ DB=emptyDB(); try{ lsSet(KEY.version,JSON.stringify(SCHEMA_VERSION)); }catch(e){} }
+  DB.notes = readKey(KEY.notes,{});
+  DB.mistakes = readKey(KEY.mistakes,null);
+  DB.unlocked = readKey(KEY.unlocked,[]);
+  DB.practice = readKey(KEY.practice,[]);
+  DB.study = readKey(KEY.study,{});
+  if(!DB.notes || typeof DB.notes!=='object' || Object.prototype.toString.call(DB.notes)==='[object Array]'){ DB.notes={}; corruptCount++; }
+  if(!DB.mistakes){ DB.mistakes = (lsGet(KEY.mistakes)===null) ? seedMistakes() : []; }
+  if(Object.prototype.toString.call(DB.mistakes)!=='[object Array]'){ DB.mistakes=[]; corruptCount++; }
+  if(Object.prototype.toString.call(DB.unlocked)!=='[object Array]'){ DB.unlocked=[]; corruptCount++; }
+  if(Object.prototype.toString.call(DB.practice)!=='[object Array]'){ DB.practice=[]; corruptCount++; }
+  if(!DB.study || typeof DB.study!=='object' || Object.prototype.toString.call(DB.study)==='[object Array]'){ DB.study={}; corruptCount++; }
+  saveAll();
+}
+
+/* ==================== 通用工具 ==================== */
+function esc(v){
+  if(v===null||v===undefined) return '';
+  return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function el(id){ return document.getElementById(id); }
+function fmt(ts){ if(!ts) return '待核验'; try{ var d=new Date(ts); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }catch(e){ return '待核验'; } }
+function pad(n){ return (n<10?'0':'')+n; }
+function uid(p){ return p+Date.now().toString(36)+Math.floor(Math.random()*10000).toString(36); }
+function paras(arr){
+  var out='',k;
+  if(!arr) return out;
+  for(k=0;k<arr.length;k++){
+    var s=String(arr[k]);
+    out += (s.indexOf('- ')===0) ? '<div class="li">'+esc(s.slice(2))+'</div>' : '<p>'+esc(s)+'</p>';
+  }
+  return out;
+}
+function tableHtml(c){
+  if(!c) return emptyState('暂无对比表');
+  var h='<div class="tbl-wrap"><table class="tbl" role="table"><caption>'+esc(c.title)+'</caption><thead><tr>',r,k,m;
+  for(k=0;k<c.head.length;k++) h+='<th scope="col">'+esc(c.head[k])+'</th>';
+  h+='</tr></thead><tbody>';
+  for(r=0;r<c.rows.length;r++){
+    h+='<tr>';
+    for(m=0;m<c.rows[r].length;m++) h+='<td>'+esc(c.rows[r][m])+'</td>';
+    h+='</tr>';
+  }
+  return h+'</tbody></table></div>';
+}
+function speakAttrs(text){
+  return voice.ok ? 'class="speak-btn" type="button" data-act="speak" data-text="'+esc(text)+'" aria-label="朗读法语例句"' : 'class="speak-btn locked" type="button" data-act="speak" data-text="'+esc(text)+'" disabled aria-disabled="true" aria-label="朗读已锁定：未检测到合法法语离线语音"';
+}
+function examplesHtml(list){
+  var h='',k,t;
+  if(!list||!list.length) return emptyState('暂无例句');
+  for(k=0;k<list.length;k++){
+    var e=list[k];
+    h+='<div class="ex-card"><div class="row"><div class="ex-fr">'+esc(e.fr)+'</div><div class="spacer"></div><button '+speakAttrs(e.fr)+'>朗读例句</button></div>';
+    h+='<div class="ex-line"><b>中文翻译：</b>'+esc(e.zh)+'</div>';
+    h+='<div class="ex-line"><b>结构拆解：</b>'+esc(e.struct)+'</div>';
+    h+='<div class="ex-line"><b>考察题型：</b>';
+    for(t=0;t<e.types.length;t++) h+='<span class="tag">'+esc(e.types[t])+'</span>';
+    h+='</div><div class="ex-line"><b>来源标记：</b>'+esc(e.source)+'　<b>考点层级：</b>'+esc(e.level)+'</div></div>';
+  }
+  return h+'<p class="tiny muted">考察形式说明：阅读题侧重识别结构，翻译题要求主动输出正确形式，改错题要求定位并改正错点。</p>';
+}
+function emptyState(msg){ return '<div class="state">'+esc(msg)+'</div>'; }
+function errorState(msg){ return '<div class="state error">页面渲染出现问题：'+esc(msg)+'。数据已保留，可切换到其他模块重试。</div>'; }
+
+/* ==================== 语音：统一 speakFrench 封装 ==================== */
+var voice={ok:false,chosen:null,reason:'',checked:false,voices:[]};
+var voiceAlerted=false;
+function detectVoice(){
+  voice.checked=true;
+  if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance==='undefined'){
+    voice.ok=false;voice.chosen=null;voice.voices=[];voice.reason='当前浏览器不支持语音合成（speechSynthesis）';return voice;
+  }
+  var list=[];
+  try{ list=window.speechSynthesis.getVoices()||[]; }catch(e){ list=[]; }
+  voice.voices=list;
+  var fr=[],local=[],k,v;
+  for(k=0;k<list.length;k++){ v=list[k]; if(/^fr[-_]FR$/i.test(v.lang||'')) fr.push(v); }
+  for(k=0;k<fr.length;k++){ if(fr[k].localService===true) local.push(fr[k]); }
+  if(!list.length){ voice.ok=false;voice.chosen=null;voice.reason='语音列表为空（可能尚未加载完成或被浏览器禁用）';return voice; }
+  if(!fr.length){ voice.ok=false;voice.chosen=null;voice.reason='未检测到 lang 为 fr-FR 的语音';return voice; }
+  if(!local.length){ voice.ok=false;voice.chosen=null;voice.reason='检测到 fr-FR 语音，但均非本地离线语音（localService=false）';return voice; }
+  voice.ok=true;voice.chosen=local[0];voice.reason='已就绪：'+local[0].name+'（fr-FR · 本地离线）';
+  return voice;
+}
+function showVoiceAlert(){
+  openModal('未检测到可用的法语离线语音',
+   '<p>例句朗读统一走 <code>speakFrench</code> 封装，必须检测到 <code>fr-FR</code> 且 <code>localService = true</code> 的本地离线语音才会发声。</p><p class="muted small">当前状态：'+esc(voice.reason)+'。已不发声、朗读按钮全部置灰锁定，浏览、笔记、练习与本地存储不受影响。</p>',
+   function(){},'我知道了');
+}
+function speakFrench(text,rate){
+  if(!voice.checked) detectVoice();
+  if(!voice.ok){
+    toast('未检测到可用的法语离线语音，请安装或启用 fr-FR 语音包','warn');
+    if(!voiceAlerted){ voiceAlerted=true; showVoiceAlert(); }
+    return false;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    var u=new window.SpeechSynthesisUtterance(String(text));
+    u.voice=voice.chosen;u.lang='fr-FR';u.rate=rate||0.9;
+    u.onerror=function(ev){ if(ev&&ev.error&&ev.error!=='interrupted') toast('朗读失败：'+ev.error,'err'); };
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(err){ toast('朗读失败：'+(err&&err.message?err.message:'未知错误'),'err'); return false; }
+}
+window.speakFrench=speakFrench;
+detectVoice();
+
+/* ==================== 知识点构造：7 段顺序固定 ==================== */
+function makeResources(p){
+  var base=[
+   {kind:'B站网课',title:p.title+' · B站网课（链接待核验）',desc:'与当前知识点精准匹配的网课资源位，链接待核验，不提供跳转。',match:p.id},
+   {kind:'优质公开语法网页',title:p.title+' · 公开语法网页（链接待核验）',desc:'对标专八考试大纲的公开语法讲解页资源位，暂未找到已核验资源。',match:p.id},
+   {kind:'配套讲解视频',title:p.title+' · 配套讲解视频（链接待核验）',desc:'配合本知识点的视频讲解资源位，链接待核验，不提供跳转。',match:p.id}
+  ];
+  return base;
+}
+function buildPoint(o){
+  var s6=paras(o.s6),k;
+  if(o.composite) s6+='<div class="note-box warnbox"><strong>复合考点提示</strong><p>'+esc(o.composite)+'</p></div>';
+  if(o.steps){
+    s6+='<div class="note-box"><strong>分步判断流程（综合性难点）</strong><ol class="steps">';
+    for(k=0;k<o.steps.length;k++) s6+='<li>'+esc(o.steps[k])+'</li>';
+    s6+='</ol></div>';
+  }
+  if(o.prep){
+    s6+='<div class="note-box warnbox"><strong>介词搭配正误对比清单</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">正确</th><th scope="col">错误</th><th scope="col">说明</th></tr></thead><tbody>';
+    for(k=0;k<o.prep.length;k++) s6+='<tr><td>'+esc(o.prep[k].right)+'</td><td>'+esc(o.prep[k].wrong)+'</td><td>'+esc(o.prep[k].note)+'</td></tr>';
+    s6+='</tbody></table></div></div>';
+  }
+  o.sections=[
+   {no:1,anchor:'sec-1',title:SECTION_NAMES[0],html:paras(o.s1)},
+   {no:2,anchor:'sec-2',title:SECTION_NAMES[1],html:paras(o.s2)},
+   {no:3,anchor:'sec-3',title:SECTION_NAMES[2],html:paras(o.s3)},
+   {no:4,anchor:'sec-4',title:SECTION4[o.cat],html:paras(o.s4)},
+   {no:5,anchor:'sec-5',title:SECTION_NAMES[4],html:examplesHtml(o.ex)},
+   {no:6,anchor:'sec-6',title:SECTION_NAMES[5],html:s6},
+   {no:7,anchor:'sec-7',title:SECTION_NAMES[6],html:tableHtml(o.cmp)}
+  ];
+  o.resources=makeResources(p_dummy(o));
+  return o;
+}
+function p_dummy(o){ return o; }
+var POINTS=[],P_MAP={};
+for(i=0;i<RAW_POINTS.length;i++){ POINTS.push(buildPoint(RAW_POINTS[i])); P_MAP[POINTS[i].id]=POINTS[i]; }
+
+
+
+/* ==================== UI 基础 ==================== */
+var currentView='catalog',currentPointId='',toastTimer=null,modalCb=null;
+function toast(msg,type){
+  var t=el('toast');
+  t.className='toast'+(type?' '+type:'');t.textContent=msg;t.hidden=false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.hidden=true; },3200);
+}
+function showLoading(on){ el('loading').hidden=!on; }
+function openModal(title,body,cb,okText,danger){
+  el('modalTitle').textContent=title;
+  el('modalBody').innerHTML=body;
+  var ok=el('modalOk');ok.textContent=okText||'确认';ok.className='btn '+(danger?'btn-danger':'btn-primary');
+  modalCb=cb||function(){};
+  el('modal').hidden=false;
+  ok.focus();
+}
+function closeModal(){ el('modal').hidden=true; modalCb=null; }
+function confirmAction(title,body,cb,danger){ openModal(title,body,function(){ closeModal(); cb(); },danger?'确认删除':'确认',danger); }
+function doubleConfirm(title,body,cb){
+  openModal(title+'（第 1 步 / 共 2 步）',body+'<p class="muted small">清空后不可恢复，请先完成第一步确认。</p>',function(){
+    openModal(title+'（第 2 步 / 共 2 步）','<p><b>再次确认：全部错题、笔记、解锁标记与作答记录将被清空。</b></p>',function(){ closeModal(); cb(); },'确认清空',true);
+  },'下一步',true);
+}
+function renderBanner(){
+  var msgs=[],b=el('banner');
+  if(!storageAvailable) msgs.push('本地存储不可用，已降级为内存对象');
+  if(corruptCount) msgs.push('检测到 '+corruptCount+' 处数据损坏，已回退为默认值');
+  if(!voice.ok) msgs.push('未检测到合法 fr-FR 离线语音，朗读按钮已置灰锁定');
+  if(!msgs.length){ b.hidden=true;b.innerHTML='';return; }
+  b.hidden=false;b.innerHTML='<span>'+esc(msgs.join('　|　'))+'</span>';
+}
+function renderNav(){
+  var h='',k,active=(currentView==='detail'?'catalog':currentView);
+  for(k=0;k<NAV.length;k++) h+='<button type="button" data-act="nav" data-view="'+NAV[k].view+'"'+(NAV[k].view===active?' aria-current="page"':'')+'>'+esc(NAV[k].label)+'</button>';
+  el('nav').innerHTML=h;
+}
+function go(view,pid){
+  currentView=view;
+  if(pid) currentPointId=pid;
+  renderNav();
+  showLoading(true);
+  setTimeout(function(){ render(); showLoading(false); },60);
+}
+function render(){
+  var main=el('main'),h='';
+  try{
+    if(currentView==='catalog') h=renderCatalog();
+    else if(currentView==='detail') h=renderDetail();
+    else if(currentView==='video') h=renderVideo();
+    else if(currentView==='practice') h=quiz.active?renderQuiz():renderPracticeHome();
+    else if(currentView==='mistakes') h=renderMistakes();
+    else if(currentView==='notes') h=renderNotes();
+    else if(currentView==='progress') h=renderProgress();
+    else if(currentView==='settings') h=renderSettings();
+    else h=renderCatalog();
+  }catch(err){ h=errorState(err&&err.message?err.message:'未知错误'); }
+  main.innerHTML=h;
+  if(currentView==='detail'){ renderAnchorBar(); renderDoneArea(); setTimeout(checkViewed,80); }
+  if(currentView==='practice'&&quiz.active) updateTimer();
+}
+function studyFor(id){
+  if(!DB.study[id]||Object.prototype.toString.call(DB.study[id])!=='[object Array]') DB.study[id]=[];
+  return DB.study[id];
+}
+function markViewed(id,anchor){
+  var s=studyFor(id);
+  if(anchor.indexOf('sec-')===0&&s.indexOf(anchor)<0){ s.push(anchor);saveField('study'); }
+}
+function checkViewed(){
+  if(currentView!=='detail'||!currentPointId) return;
+  var seen=studyFor(currentPointId),changed=false,k,node,r,a;
+  for(k=1;k<=7;k++){
+    a='sec-'+k;node=el(a);
+    if(!node) continue;
+    r=node.getBoundingClientRect();
+    if(r.top<window.innerHeight-60&&r.bottom>90&&seen.indexOf(a)<0){ seen.push(a);changed=true; }
+  }
+  if(changed){ saveField('study'); renderAnchorBar(); renderDoneArea(); }
+}
+function isUnlocked(id){ return DB.unlocked.indexOf(id)>=0; }
+function pointById(id){ return P_MAP[id]||null; }
+
+/* ==================== 视图：语法目录 ==================== */
+function renderCatalog(){
+  var h='<div class="card"><div class="card-h"><div><h1>语法目录与知识点学习页</h1><p class="muted small">五大固定分类分组不变，覆盖专八语法体系：时态辨析、虚拟式、条件式、命令式、不定式、语态、冠词系统、代词系统、介词与介词短语、比较级最高级、否定与疑问、强调结构、关系与宾语从句、各类状语从句、时态配合、间接引语、分词与副动词、逻辑连接词。</p></div><span class="badge">'+POINTS.length+' 个知识点</span></div>';
+  h+='<p class="tiny muted">参考权威资料：'+esc(REF_BOOKS)+'。考点层级：【识别考点】阅读看懂即可；【输出必考】改错、翻译、写作要求主动运用，是高分重点。</p></div>';
+  for(var c=0;c<CATEGORIES.length;c++){
+    var cat=CATEGORIES[c];
+    h+='<div class="card"><div class="card-h"><h2>'+cat.id+' '+cat.name+'</h2><span class="badge gray">第 4 段小标题：'+esc(SECTION4[cat.id])+'</span></div><p class="muted small">'+esc(cat.desc)+'</p><div class="grid">';
+    for(var k=0;k<POINTS.length;k++){
+      var p=POINTS[k];
+      if(p.cat!==cat.id) continue;
+      var seen=studyFor(p.id).length;
+      h+='<div class="res-card"><h4>'+esc(p.title)+'</h4><p class="tiny muted">'+esc(p.id)+'　'+esc(p.intro)+'</p><div class="row"><span class="badge '+(p.level==='输出必考'?'warn':'gray')+'">'+esc(p.level)+'</span><span class="badge '+(isUnlocked(p.id)?'ok':'gray')+'">'+(isUnlocked(p.id)?'练习已解锁':'前置学习锁')+'</span></div><p class="tiny muted">已浏览 '+seen+' / 7 段</p><button class="btn btn-primary btn-sm" type="button" data-act="open-point" data-id="'+p.id+'">进入学习页</button></div>';
+    }
+    h+='</div></div>';
+  }
+  h+='<div class="card"><h3>输出边界</h3><p class="muted small">本工作台不设置独立单词背诵流程与全套变位默写刷题；单词与动词变位只在语法讲解中作为配套引用素材。想集中背单词请切换到【单词工作台】，想系统刷变位请切换到【动词变位工作台】。</p></div>';
+  return h;
+}
+
+/* ==================== 视图：知识点学习页（7 段 + 附属块） ==================== */
+function renderDetail(){
+  var p=pointById(currentPointId);
+  if(!p) return '<div class="card">'+emptyState('未找到该知识点，请返回语法目录')+'<button class="btn" type="button" data-act="nav" data-view="catalog">返回目录</button></div>';
+  var h='<div class="card"><div class="row"><button class="btn btn-sm" type="button" data-act="nav" data-view="catalog">返回语法目录</button><span class="muted tiny">当前位置：'+p.cat+' '+esc(CAT_NAME[p.cat])+' / '+esc(p.id)+'</span></div>';
+  h+='<div class="card-h" style="margin-top:10px"><div><h1>'+esc(p.title)+'</h1><p class="muted small">'+esc(p.intro)+'</p></div><div class="row"><span class="badge">'+p.cat+' '+esc(CAT_NAME[p.cat])+'</span><span class="badge '+(p.level==='输出必考'?'warn':'gray')+'">'+esc(p.level)+'</span></div></div>';
+  h+='<div id="anchorBar" class="anchor-bar"></div>';
+  h+='<p class="tiny muted">固定 7 段顺序不可调换；拓展资源为第 7 段之后的附属块。第 4 段小标题按分类硬性区分。</p></div>';
+  for(var k=0;k<p.sections.length;k++){
+    var s=p.sections[k];
+    h+='<section class="card section" id="'+s.anchor+'" data-anchor="'+s.anchor+'" aria-labelledby="h-'+s.anchor+'"><div class="sec-head"><span class="sec-no">'+s.no+'</span><h2 id="h-'+s.anchor+'">'+esc(s.title)+'</h2><span class="badge gray">第 '+s.no+' 段</span></div>'+s.html+'</section>';
+  }
+  h+='<div id="doneArea"></div>';
+  h+='<section class="card section" id="sec-res" aria-labelledby="h-res"><div class="sec-head"><span class="sec-no" style="background:#637083">附</span><h2 id="h-res">拓展学习资源（第 7 段之后附属块）</h2></div><p class="tiny muted">与当前知识点精准匹配的补充入口；外部链接无法核验时一律使用占位卡片，不提供跳转，不编造 URL。</p><div class="grid">';
+  for(var r=0;r<p.resources.length;r++){
+    var z=p.resources[r];
+    h+='<div class="res-card"><h4>'+esc(z.title)+'</h4><p class="tiny muted">类型：'+esc(z.kind)+'　匹配知识点：'+esc(z.match)+'</p><p class="small">'+esc(z.desc)+'</p><div class="row"><span class="badge warn">暂未找到已核验资源</span><button class="btn btn-sm locked" type="button" disabled aria-disabled="true">链接待核验</button></div></div>';
+  }
+  h+='</div></section>';
+  h+=renderNoteForm(p);
+  return h;
+}
+function renderAnchorBar(){
+  var bar=el('anchorBar');if(!bar) return;
+  var seen=studyFor(currentPointId),p=pointById(currentPointId),h='',k;
+  if(!p) return;
+  for(k=0;k<7;k++){
+    var a='sec-'+(k+1),on=seen.indexOf(a)>=0;
+    h+='<button type="button" class="'+(on?'on':'')+'" data-act="anchor" data-anchor="'+a+'" aria-label="跳转到第 '+(k+1)+' 段'+(on?'，已浏览':'')+'">'+(k+1)+'. '+esc(p.sections[k].title)+(on?' ✓':'')+'</button>';
+  }
+  bar.innerHTML=h;
+}
+function renderDoneArea(){
+  var box=el('doneArea');if(!box) return;
+  var seen=studyFor(currentPointId).filter(function(a){return /^sec-[1-7]$/.test(a);});
+  var n=seen.length,un=isUnlocked(currentPointId);
+  var h='<div class="card"><h3>前置学习锁</h3>';
+  if(un) h+='<p class="small" style="color:var(--ok)">已完成本知识点学习，该专题练习已解锁。</p><button class="btn btn-sm" type="button" disabled>已完成学习</button>';
+  else if(n<7) h+='<p class="small" style="color:var(--warn)">需浏览全部 7 段内容后方可解锁对应专题练习（当前已浏览 '+n+' / 7 段）。可点击上方 7 个锚点逐段浏览。</p><button class="btn btn-sm" type="button" disabled>完成本知识点学习</button>';
+  else h+='<p class="small">7 段内容均已浏览，点击下方按钮写入 unlockedGrammarTopics 并解锁专题练习。</p><button class="btn btn-primary btn-sm" type="button" data-act="mark-done" data-id="'+esc(currentPointId)+'">完成本知识点学习</button>';
+  h+='<div class="bar" style="margin-top:10px"><span style="width:'+(n/7*100)+'%"></span></div><p class="tiny muted">浏览进度 '+n+' / 7</p></div>';
+  box.innerHTML=h;
+}
+function noteFor(id){
+  if(!DB.notes[id]) DB.notes[id]={grammarId:id,preQuestions:'',cueColumn:'',noteColumn:'',oneSentenceSummary:'',createdAt:Date.now(),updatedAt:Date.now(),reviewCount:0};
+  var n=DB.notes[id];
+  if(!n.grammarId) n.grammarId=id;
+  if(typeof n.reviewCount!=='number') n.reviewCount=0;
+  return n;
+}
+function renderNoteForm(p){
+  var n=noteFor(p.id),f=[
+   ['preQuestions','学前三问（写下 3 个想弄清的问题）'],
+   ['cueColumn','线索栏（关键词、触发条件、易混点）'],
+   ['noteColumn','笔记栏（规则、例句、自己的理解）'],
+   ['oneSentenceSummary','一句话总结']
+  ],h='<section class="card section" id="sec-notes" aria-labelledby="h-notes"><div class="sec-head"><span class="sec-no" style="background:#0f8a5f">记</span><h2 id="h-notes">康奈尔笔记模板</h2></div><p class="tiny muted">保存于 localStorage.notes['+esc(p.id)+']，输入后自动保存，刷新页面内容保留。字段：grammarId / preQuestions / cueColumn / noteColumn / oneSentenceSummary / createdAt / updatedAt / reviewCount。</p>',k;
+  for(k=0;k<f.length;k++) h+='<div class="field"><label for="note-'+f[k][0]+'">'+f[k][1]+'</label><textarea id="note-'+f[k][0]+'" data-note="'+f[k][0]+'" data-grammar="'+esc(p.id)+'" aria-label="'+f[k][1]+'">'+esc(n[f[k][0]])+'</textarea></div>';
+  h+='<div class="row"><span class="tiny muted" id="noteStatus">创建 '+fmt(n.createdAt)+' · 更新 '+fmt(n.updatedAt)+' · 复习 '+n.reviewCount+' 次</span><div class="spacer"></div><button class="btn btn-sm" type="button" data-act="note-save" data-id="'+esc(p.id)+'">立即保存</button><button class="btn btn-sm" type="button" data-act="note-review" data-id="'+esc(p.id)+'">复习次数 +1</button></div></section>';
+  return h;
+}
+
+/* ==================== 视图：视频资源库 ==================== */
+function renderVideo(){
+  var h='<div class="card"><div class="card-h"><div><h1>视频资源库</h1><p class="muted small">归属语法工作台的独立板块，六类固定分类各 1 条资源位。字段：resourceId / 标题 / 分类 / 简介 / 平台 / 链接 / 适用 grammarId / 适用题型 / 难度 / 时长 / 推荐理由 / 核验状态 / 核验日期。</p></div><span class="badge">'+RESOURCES.length+' 条</span></div><p class="tiny muted">外部视频与网页链接无法核验时，一律用「暂未找到已核验资源」或「链接待核验」占位卡片展示，禁止编造 URL 与空白死链。</p></div>';
+  for(var c=0;c<RES_CATS.length;c++){
+    h+='<div class="card"><h2>'+esc(RES_CATS[c])+'</h2><div class="grid">';
+    for(var k=0;k<RESOURCES.length;k++){
+      var r=RESOURCES[k];
+      if(r.cat!==RES_CATS[c]) continue;
+      h+='<div class="res-card"><h4>'+esc(r.title)+'</h4><p class="tiny muted">'+esc(r.resourceId)+' · 平台：'+esc(r.platform)+'</p><p class="small">'+esc(r.intro)+'</p>';
+      h+='<p class="tiny muted">适用知识点：'+esc(r.grammarIds.join('、'))+'<br>适用题型：'+esc(r.examTypes.join('、'))+' · 难度：'+esc(r.difficulty)+' · 时长：'+esc(r.duration)+'</p>';
+      h+='<p class="tiny muted">推荐理由：'+esc(r.reason)+'<br>核验状态：'+esc(r.verifyStatus)+' · 核验日期：'+esc(r.verifyDate)+'</p>';
+      h+='<div class="row"><span class="badge warn">链接待核验</span><button class="btn btn-sm locked" type="button" disabled aria-disabled="true">跳转观看入口：链接待核验</button><button class="btn btn-sm" type="button" data-act="res-detail" data-id="'+esc(r.resourceId)+'">字段详情</button></div></div>';
+    }
+    h+='</div></div>';
+  }
+  return h;
+}
+
+/* ==================== 练习中心 ==================== */
+var quiz={active:false,mode:'',title:'',questions:[],idx:0,answers:{},finished:false,timeLeft:0,timerId:null};
+var selectedMode='topic',selectedTopic=POINTS[0].id;
+function unlockedCount(){ return DB.unlocked.length; }
+function questionById(id){ return Q_MAP[id]||null; }
+function questionsForTopic(id){
+  var out=[],k,q;
+  for(k=0;k<QUESTIONS.length;k++){ q=QUESTIONS[k]; if(q.primaryGrammarId===id||q.relatedGrammarIds.indexOf(id)>=0) out.push(q); }
+  return out;
+}
+function renderPracticeHome(){
+  var h='<div class="card"><h1>语法练习中心</h1><p class="muted small">三种刷题模式：按专题刷题、混合语法套题、限时模拟模式。必须完成对应语法知识点学习之后，才可以开启该专题练习；每道习题解析末尾均设一键跳转入口，直接回到对应知识点学习页。</p></div>';
+  h+='<div class="card"><h3>选择刷题模式</h3><div class="row">';
+  var modes=[['topic','按专题刷题'],['mixed','混合语法套题'],['timed','限时模拟模式']];
+  for(var k=0;k<modes.length;k++) h+='<button class="chip '+(selectedMode===modes[k][0]?'on':'')+'" type="button" data-act="mode" data-mode="'+modes[k][0]+'" aria-pressed="'+(selectedMode===modes[k][0])+'">'+modes[k][1]+'</button>';
+  h+='</div><p class="tiny muted">限时模拟模式：10 分钟倒计时，时间到自动交卷。</p></div>';
+  if(selectedMode==='topic'){
+    h+='<div class="card"><h3>选择专题（前置学习锁生效）</h3><div class="grid">';
+    for(var m=0;m<POINTS.length;m++){
+      var p=POINTS[m],un=isUnlocked(p.id),cnt=questionsForTopic(p.id).length;
+      h+='<div class="res-card"><h4>'+esc(p.title)+'</h4><p class="tiny muted">'+esc(p.id)+' · '+cnt+' 道可用题目</p><div class="row"><span class="badge '+(un?'ok':'warn')+'">'+(un?'已解锁':'未解锁')+'</span>'+(un?'<button class="btn btn-primary btn-sm" type="button" data-act="start" data-mode="topic" data-id="'+esc(p.id)+'">开始专题练习</button>':'<button class="btn btn-sm locked" type="button" disabled aria-disabled="true">练习未解锁</button>')+'</div>'+(un?'':'<p class="tiny" style="color:var(--warn)">解锁条件：浏览该知识点全部 7 段内容并点击「完成本知识点学习」。</p>')+'</div>';
+    }
+    h+='</div></div>';
+  }else{
+    var need=selectedMode==='timed'?1:1;
+    var ok=unlockedCount()>=need;
+    h+='<div class="card"><h3>'+(selectedMode==='timed'?'限时模拟模式':'混合语法套题')+'</h3><p class="small">'+(ok?'已满足前置条件（已解锁 '+unlockedCount()+' 个专题），可开始练习。':'前置学习锁：需至少完成 '+need+' 个知识点的学习并解锁专题后才能开启本模式。')+'</p>';
+    h+=ok?'<button class="btn btn-primary" type="button" data-act="start" data-mode="'+selectedMode+'">开始练习</button>':'<button class="btn locked" type="button" disabled aria-disabled="true">练习未解锁</button>';
+    h+='</div>';
+  }
+  h+='<div class="card"><h3>错题训练入口</h3><div class="row"><button class="btn" type="button" data-act="drill-all">单独刷错题</button><button class="btn" type="button" data-act="drill-due">开始间隔复习</button><button class="btn" type="button" data-act="nav" data-view="mistakes">查看错题本</button></div><p class="tiny muted">作答记录写入 localStorage.practiceRecords；答错自动入库并按五大错因归类。</p></div>';
+  return h;
+}
+function startQuiz(mode,topicId,qids,title){
+  var list=[],k,q;
+  if(qids&&qids.length){
+    for(k=0;k<qids.length;k++){ q=questionById(qids[k]); if(q) list.push(q); }
+  }else if(mode==='topic'){
+    if(!isUnlocked(topicId)){ toast('练习未解锁：请先完成该知识点的 7 段学习与完成按钮','warn'); return; }
+    list=questionsForTopic(topicId);
+  }else{
+    list=QUESTIONS.slice(0);
+  }
+  if(!list.length){ toast('该范围暂无可用题目，已展示空状态','warn'); return; }
+  stopTimer();
+  quiz={active:true,mode:mode,title:title||'语法练习',questions:list,idx:0,answers:{},finished:false,timeLeft:mode==='timed'?600:0,timerId:null};
+  if(mode==='timed'){
+    quiz.timerId=setInterval(function(){
+      quiz.timeLeft--;
+      if(quiz.timeLeft<=0){ stopTimer(); finishPractice(true); }
+      else updateTimer();
+    },1000);
+  }
+  currentView='practice';renderNav();render();
+}
+function stopTimer(){ if(quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId=null; } }
+function updateTimer(){
+  var t=el('timer');if(!t) return;
+  t.textContent='剩余 '+Math.floor(quiz.timeLeft/60)+':'+pad(quiz.timeLeft%60);
+}
+function renderQuiz(){
+  var h='<div class="card"><div class="card-h"><div><h1>'+esc(quiz.title)+'</h1><p class="muted small">共 '+quiz.questions.length+' 题 · 模式：'+esc(quiz.mode)+' · 已作答 '+Object.keys(quiz.answers).length+' 题</p></div><div class="row">'+(quiz.mode==='timed'?'<span class="badge warn" id="timer">剩余 10:00</span>':'')+'<button class="btn btn-sm" type="button" data-act="quit-quiz">退出练习</button></div></div>';
+  if(quiz.finished) h+='<div class="note-box"><strong>已交卷</strong><p>本次得分：'+quiz.score+' / '+quiz.questions.length+'。错题已自动入库，可在错题本复盘并一键跳转知识点。</p></div>';
+  h+='</div>';
+  for(var k=0;k<quiz.questions.length;k++){
+    var q=quiz.questions[k],ans=quiz.answers[q.questionId],revealed=(ans!==undefined)||quiz.finished;
+    h+='<div class="q-card" id="q-'+q.questionId+'"><div class="row"><span class="badge">'+q.cat+' '+esc(CAT_NAME[q.cat])+'</span><span class="badge gray">'+esc(q.type)+'</span><span class="badge '+(q.level==='输出必考'?'warn':'gray')+'">'+esc(q.level)+'</span><span class="badge gray">'+esc(q.difficulty)+'</span></div>';
+    h+='<h3>第 '+(k+1)+' 题　'+esc(q.stem)+'</h3><p class="tiny muted">'+esc(q.questionId)+' · 来源：'+esc(q.source)+' · 主知识点：'+esc(q.primaryGrammarId)+' · 复合考点提示：'+esc(q.composite)+'</p>';
+    h+='<div class="q-opts" role="group" aria-label="第 '+(k+1)+' 题选项">';
+    for(var m=0;m<q.options.length;m++){
+      var cls='q-opt';
+      if(revealed&&m===q.answer) cls+=' right';
+      else if(revealed&&ans===m) cls+=' wrong';
+      else if(ans===m) cls+=' sel';
+      h+='<button type="button" class="'+cls+'" data-act="answer" data-qid="'+q.questionId+'" data-opt="'+m+'"'+(quiz.finished?' disabled':'')+'>'+String.fromCharCode(65+m)+'. '+esc(q.options[m])+'</button>';
+    }
+    h+='</div><div id="ana-'+q.questionId+'">';
+    if(revealed) h+=answerBoxHtml(q,ans);
+    h+='</div></div>';
+  }
+  h+='<div class="card"><div class="row">'+(quiz.finished?'<button class="btn btn-primary" type="button" data-act="quit-quiz">返回练习中心</button>':'<button class="btn btn-primary" type="button" data-act="submit-quiz">交卷</button>')+'<button class="btn" type="button" data-act="nav" data-view="mistakes">查看错题本</button></div><p class="tiny muted">交卷需二次确认；限时模式时间到自动交卷。</p></div>';
+  return h;
+}
+function answerBoxHtml(q,ans){
+  var right=(ans===q.answer);
+  var h='<div class="answer-box"><p><b>'+(right?'回答正确':'回答错误')+'</b>　正确答案：'+String.fromCharCode(65+q.answer)+'. '+esc(q.options[q.answer])+(ans===undefined?'（未作答）':'')+'</p>';
+  h+='<p>'+esc(q.analysis)+'</p><p class="tiny muted">错因映射：'+esc(q.cat)+' / '+esc(q.cause)+'　考点层级：'+esc(q.level)+'　关联知识点：'+esc(q.relatedGrammarIds.join('、'))+'</p>';
+  h+='<button class="btn btn-sm btn-primary" type="button" data-act="jump-point" data-id="'+esc(q.primaryGrammarId)+'">一键跳转：回到对应语法知识点学习页</button></div>';
+  return h;
+}
+function revealQuestion(qid){
+  var q=questionById(qid);if(!q) return;
+  var ans=quiz.answers[qid],box=el('ana-'+qid);
+  if(box) box.innerHTML=answerBoxHtml(q,ans);
+  var btns=document.querySelectorAll('[data-act="answer"][data-qid="'+qid+'"]'),k,b,n;
+  for(k=0;k<btns.length;k++){
+    b=btns[k];n=parseInt(b.getAttribute('data-opt'),10);
+    b.className='q-opt'+((n===q.answer)?' right':((n===ans)?' wrong':''));
+  }
+}
+function finishPractice(auto){
+  if(quiz.finished) return;
+  stopTimer();
+  var score=0,k,q,ans;
+  for(k=0;k<quiz.questions.length;k++){
+    q=quiz.questions[k];ans=quiz.answers[q.questionId];
+    var correct=(ans===q.answer);
+    if(correct) score++;
+    DB.practice.push({recordId:uid('P'),mode:quiz.mode,questionId:q.questionId,grammarId:q.primaryGrammarId,userAnswer:(ans===undefined?-1:ans),correct:correct,at:Date.now()});
+    if(!correct) addMistake(q,(ans===undefined?-1:ans));
+  }
+  saveField('practice');saveField('mistakes');
+  quiz.finished=true;quiz.score=score;
+  render();
+  toast((auto?'时间到，已自动交卷。':'交卷完成。')+'得分 '+score+' / '+quiz.questions.length,'ok');
+}
+function addMistake(q,userAnswer){
+  var cause=q.cause,list=CAUSES[q.cat]||[];
+  if(list.indexOf(cause)<0){ cause=list.length?list[0]:'未分类'; }
+  var t=Date.now(),existing=null,k;
+  for(k=0;k<DB.mistakes.length;k++){ if(DB.mistakes[k].questionId===q.questionId){ existing=DB.mistakes[k];break; } }
+  if(existing){
+    existing.errorCount=(existing.errorCount||0)+1;
+    existing.lastErrorTime=t;
+    existing.userAnswer=userAnswer;
+    existing.analysisSnapshot=q.analysis;
+    existing.nextReviewTime=t+reviewGap(existing.reviewCount||0);
+    existing.mastery='复习中';
+  }else{
+    DB.mistakes.push({mistakeId:uid('M'),questionId:q.questionId,grammarId:q.primaryGrammarId,cat:q.cat,cause:cause,userAnswer:userAnswer,correctAnswer:q.answer,analysisSnapshot:q.analysis,errorTime:t,errorCount:1,lastErrorTime:t,reviewCount:0,nextReviewTime:t+reviewGap(0),mastery:'未掌握'});
+  }
+}
+function reviewGap(n){ var g=[1,2,4,7,15]; return (g[n]||15)*86400000; }
+
+/* ==================== 视图：错题本与易错汇总总表 ==================== */
+var mfCat='ALL',mfCause='ALL';
+function causeOptions(cat){
+  if(cat==='ALL'){ var all=[],k; for(k=0;k<5;k++){ var c=CATEGORIES[k].id; all=all.concat(CAUSES[c]); } return all; }
+  return CAUSES[cat]||[];
+}
+function filteredMistakes(){
+  var out=[],k;
+  for(k=0;k<DB.mistakes.length;k++){
+    var m=DB.mistakes[k];
+    if(mfCat!=='ALL'&&m.cat!==mfCat) continue;
+    if(mfCause!=='ALL'&&m.cause!==mfCause) continue;
+    out.push(m);
+  }
+  return out;
+}
+function causeRank(){
+  var map={},k,list=[],c;
+  for(k=0;k<DB.mistakes.length;k++){
+    var key=DB.mistakes[k].cause;
+    if(!map[key]) map[key]={cause:key,count:0,cat:DB.mistakes[k].cat,errors:0};
+    map[key].count++;
+    map[key].errors+=(DB.mistakes[k].errorCount||1);
+  }
+  for(c in map){ if(Object.prototype.hasOwnProperty.call(map,c)) list.push(map[c]); }
+  list.sort(function(a,b){ return b.errors-a.errors; });
+  return list;
+}
+function renderMistakes(){
+  var list=filteredMistakes(),rank=causeRank(),h='';
+  h+='<div class="card"><div class="card-h"><div><h1>错题本与专八语法易错汇总总表</h1><p class="muted small">错题自动入库并强制按五大错因归类；支持按大类筛选、按细分错因筛选、高频错因统计排行、间隔复习、导出、单独刷题、重做与移出。</p></div><span class="badge">'+DB.mistakes.length+' 条错题</span></div>';
+  h+='<div class="row"><label class="tiny muted" for="fCat">按大类筛选</label><select id="fCat" data-filter="cat" aria-label="按大类筛选错题" style="width:auto"><option value="ALL">全部大类</option>';
+  for(var c=0;c<CATEGORIES.length;c++) h+='<option value="'+CATEGORIES[c].id+'"'+(mfCat===CATEGORIES[c].id?' selected':'')+'>'+CATEGORIES[c].id+' '+CATEGORIES[c].name+'</option>';
+  h+='</select><label class="tiny muted" for="fCause">按细分错因筛选</label><select id="fCause" data-filter="cause" aria-label="按细分错因筛选错题" style="width:auto"><option value="ALL">全部错因</option>';
+  var opts=causeOptions(mfCat);
+  for(var o=0;o<opts.length;o++) h+='<option value="'+esc(opts[o])+'"'+(mfCause===opts[o]?' selected':'')+'>'+esc(opts[o])+'</option>';
+  h+='</select></div></div>';
+  h+='<div class="card"><h2>高频错因统计排行</h2>';
+  if(!rank.length) h+=emptyState('暂无错题，暂无错因统计');
+  else{
+    var max=rank[0].errors||1;
+    for(var r=0;r<rank.length;r++){
+      h+='<div class="small"><b>'+(r+1)+'. '+esc(rank[r].cause)+'</b> <span class="muted">'+rank[r].cat+' 类 · '+rank[r].count+' 条 · 累计 '+rank[r].errors+' 次</span></div><div class="bar"><span style="width:'+(rank[r].errors/max*100)+'%"></span></div>';
+    }
+  }
+  h+='</div>';
+  h+='<div class="card"><h2>专八语法易错汇总总表（系统自动汇总）</h2><div class="tbl-wrap"><table class="tbl"><caption>按细分错因汇总 · 数据来源：grammarMistakes</caption><thead><tr><th scope="col">大类</th><th scope="col">细分错因</th><th scope="col">错题数</th><th scope="col">累计错误次数</th><th scope="col">涉及题号</th><th scope="col">跳转知识点</th></tr></thead><tbody>';
+  if(!rank.length) h+='<tr><td colspan="6">暂无数据</td></tr>';
+  for(var t=0;t<rank.length;t++){
+    var qids=[],gids=[],k2;
+    for(k2=0;k2<DB.mistakes.length;k2++){ if(DB.mistakes[k2].cause===rank[t].cause){ qids.push(DB.mistakes[k2].questionId); gids.push(DB.mistakes[k2].grammarId); } }
+    h+='<tr><td>'+esc(rank[t].cat)+'</td><td>'+esc(rank[t].cause)+'</td><td>'+rank[t].count+'</td><td>'+rank[t].errors+'</td><td>'+esc(qids.join('、'))+'</td><td><button class="btn btn-sm" type="button" data-act="jump-point" data-id="'+esc(gids[0]||'A001-passe-compose')+'">查看知识点</button></td></tr>';
+  }
+  h+='</tbody></table></div></div>';
+  h+='<div class="card"><div class="card-h"><h2>错题列表</h2><div class="row"><button class="btn btn-sm" type="button" data-act="drill-all">单独刷错题</button><button class="btn btn-sm" type="button" data-act="drill-due">开始间隔复习</button><button class="btn btn-sm" type="button" data-act="export-mistakes">导出错题汇总表</button></div></div>';
+  if(!list.length) h+=emptyState('当前筛选条件下没有错题');
+  for(var m=0;m<list.length;m++){
+    var d=list[m],q=questionById(d.questionId),due=(d.nextReviewTime||0)<=Date.now();
+    h+='<div class="q-card"><div class="row"><span class="badge">'+esc(d.cat)+' '+esc(CAT_NAME[d.cat])+'</span><span class="badge warn">'+esc(d.cause)+'</span><span class="badge '+(due?'ok':'gray')+'">'+(due?'待间隔复习':'未到复习时间')+'</span><span class="badge gray">'+esc(d.mastery)+'</span></div>';
+    h+='<h3>'+esc(d.mistakeId)+'　'+esc(q?q.stem:d.questionId)+'</h3>';
+    h+='<p class="tiny muted">题号 '+esc(d.questionId)+' · 知识点 '+esc(d.grammarId)+' · 用户答案 '+esc(d.userAnswer)+' · 正确答案 '+esc(d.correctAnswer)+'</p>';
+    h+='<p class="small"><b>解析快照：</b>'+esc(d.analysisSnapshot)+'</p>';
+    h+='<p class="tiny muted">错误时间 '+fmt(d.errorTime)+' · 错误次数 '+esc(d.errorCount)+' · 最近错误 '+fmt(d.lastErrorTime)+' · 复习次数 '+esc(d.reviewCount)+' · 下次复习 '+fmt(d.nextReviewTime)+'</p>';
+    h+='<div class="row"><button class="btn btn-sm btn-primary" type="button" data-act="redo" data-id="'+esc(d.mistakeId)+'">重做错题</button><button class="btn btn-sm" type="button" data-act="review-mistake" data-id="'+esc(d.mistakeId)+'">标记已复习</button><button class="btn btn-sm" type="button" data-act="jump-point" data-id="'+esc(d.grammarId)+'">一键跳转知识点</button><button class="btn btn-sm btn-danger" type="button" data-act="remove-mistake" data-id="'+esc(d.mistakeId)+'">移出错题本</button></div></div>';
+  }
+  h+='</div>';
+  return h;
+}
+function downloadText(name,text,mime){
+  try{
+    var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){ document.body.removeChild(a);URL.revokeObjectURL(url); },400);
+    return true;
+  }catch(e){ toast('导出失败：'+(e&&e.message?e.message:'未知错误'),'err'); return false; }
+}
+function exportMistakes(){
+  var rows=[['大类','细分错因','错题数','累计错误次数'],['大类','细分错因','错题数','累计错误次数']];
+  var rank=causeRank(),k,lines=[];
+  for(k=0;k<rank.length;k++) lines.push([rank[k].cat,rank[k].cause,rank[k].count,rank[k].errors]);
+  var detail=[['mistakeId','questionId','grammarId','大类','细分错因','用户答案','正确答案','解析快照','错误时间','错误次数','最近错误时间','复习次数','下次复习时间','掌握状态']];
+  for(k=0;k<DB.mistakes.length;k++){
+    var d=DB.mistakes[k];
+    detail.push([d.mistakeId,d.questionId,d.grammarId,d.cat,d.cause,d.userAnswer,d.correctAnswer,d.analysisSnapshot,fmt(d.errorTime),d.errorCount,fmt(d.lastErrorTime),d.reviewCount,fmt(d.nextReviewTime),d.mastery]);
+  }
+  var csv='\ufeff专八语法易错汇总总表\n';
+  for(k=0;k<lines.length;k++) csv+=lines[k].map(csvCell).join(',')+'\n';
+  csv+='\n错题明细\n';
+  for(k=0;k<detail.length;k++) csv+=detail[k].map(csvCell).join(',')+'\n';
+  if(downloadText('专八语法易错汇总表.csv',csv,'text/csv;charset=utf-8')) toast('错题汇总表已导出','ok');
+}
+function csvCell(v){ return '"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"'; }
+
+/* ==================== 视图：康奈尔笔记中心 ==================== */
+function renderNotes(){
+  var ids=[],k,id;
+  for(id in DB.notes){ if(Object.prototype.hasOwnProperty.call(DB.notes,id)) ids.push(id); }
+  ids.sort();
+  var h='<div class="card"><div class="card-h"><div><h1>康奈尔笔记中心</h1><p class="muted small">每个知识点自带康奈尔笔记模板：学前三问、线索栏、笔记栏、一句话总结。保存于 localStorage.notes[grammarId]，刷新后内容保留。</p></div><span class="badge">'+ids.length+' 份笔记</span></div>';
+  h+='<div class="row"><input type="text" id="noteSearch" placeholder="按 grammarId 检索" aria-label="按 grammarId 检索笔记" style="max-width:280px"><button class="btn btn-sm" type="button" data-act="note-search">检索</button></div></div>';
+  if(!ids.length) return h+'<div class="card">'+emptyState('暂无笔记，进入任意知识点学习页填写模板后自动保存')+'</div>';
+  h+='<div class="card"><div class="tbl-wrap"><table class="tbl"><caption>笔记索引</caption><thead><tr><th scope="col">grammarId</th><th scope="col">知识点</th><th scope="col">一句话总结</th><th scope="col">复习次数</th><th scope="col">更新时间</th><th scope="col">操作</th></tr></thead><tbody>';
+  for(k=0;k<ids.length;k++){
+    var n=DB.notes[ids[k]],p=pointById(ids[k]);
+    h+='<tr><td>'+esc(ids[k])+'</td><td>'+esc(p?p.title:'未知知识点')+'</td><td>'+esc(n.oneSentenceSummary||'（未填写）')+'</td><td>'+esc(n.reviewCount)+'</td><td>'+fmt(n.updatedAt)+'</td><td><button class="btn btn-sm" type="button" data-act="jump-point" data-id="'+esc(ids[k])+'">打开笔记</button></td></tr>';
+  }
+  h+='</tbody></table></div><p class="tiny muted">字段：grammarId / preQuestions / cueColumn / noteColumn / oneSentenceSummary / createdAt / updatedAt / reviewCount。</p></div>';
+  return h;
+}
+
+/* ==================== 视图：学习进度与解锁管理 ==================== */
+function renderProgress(){
+  var total=POINTS.length,un=DB.unlocked.length,viewed=0,k,id;
+  for(id in DB.study){ if(Object.prototype.hasOwnProperty.call(DB.study,id)) viewed+=studyFor(id).length; }
+  var h='<div class="card"><h1>学习进度与解锁管理</h1><p class="muted small">解锁判定：7 段内容均浏览 + 点击「完成本知识点学习」，写入 unlockedGrammarTopics。未完成知识点学习不能解锁对应专题练习。</p><div class="stat-grid"><div class="stat"><div class="stat-num">'+total+'</div>知识点总数</div><div class="stat"><div class="stat-num">'+un+'</div>已解锁专题</div><div class="stat"><div class="stat-num">'+viewed+'</div>已浏览段次</div><div class="stat"><div class="stat-num">'+DB.practice.length+'</div>作答记录</div><div class="stat"><div class="stat-num">'+DB.mistakes.length+'</div>错题记录</div></div></div>';
+  h+='<div class="card"><h2>五大分类进度</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">分类</th><th scope="col">第 4 段小标题</th><th scope="col">知识点数</th><th scope="col">已解锁</th><th scope="col">覆盖范围</th></tr></thead><tbody>';
+  for(var c=0;c<CATEGORIES.length;c++){
+    var cat=CATEGORIES[c],n=0,u=0;
+    for(k=0;k<POINTS.length;k++){ if(POINTS[k].cat===cat.id){ n++; if(isUnlocked(POINTS[k].id)) u++; } }
+    h+='<tr><td>'+cat.id+' '+esc(cat.name)+'</td><td>'+esc(SECTION4[cat.id])+'</td><td>'+n+'</td><td>'+u+'</td><td>'+esc(cat.desc)+'</td></tr>';
+  }
+  h+='</tbody></table></div></div>';
+  h+='<div class="card"><h2>逐知识点解锁管理</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">grammarId</th><th scope="col">知识点</th><th scope="col">浏览段数</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody>';
+  for(k=0;k<POINTS.length;k++){
+    var p=POINTS[k],s=studyFor(p.id).length,ok=isUnlocked(p.id);
+    h+='<tr><td>'+esc(p.id)+'</td><td>'+esc(p.title)+'</td><td>'+s+' / 7</td><td><span class="badge '+(ok?'ok':'gray')+'">'+(ok?'已解锁':'未解锁')+'</span></td><td><button class="btn btn-sm" type="button" data-act="jump-point" data-id="'+esc(p.id)+'">去学习</button> '+(ok?'<button class="btn btn-sm btn-danger" type="button" data-act="relock" data-id="'+esc(p.id)+'">手动上锁</button>':'')+'</td></tr>';
+  }
+  h+='</tbody></table></div></div>';
+  return h;
+}
+
+/* ==================== 视图：设置与数据管理 ==================== */
+function renderSettings(){
+  var h='<div class="card"><h1>设置与数据管理</h1><div class="tbl-wrap"><table class="tbl"><caption>运行状态</caption><tbody><tr><th scope="row">schemaVersion</th><td>'+SCHEMA_VERSION+'</td></tr><tr><th scope="row">本地存储</th><td>'+(storageAvailable?'localStorage 可用':'不可用，已降级为内存对象')+'</td></tr><tr><th scope="row">数据损坏回退次数</th><td>'+corruptCount+'</td></tr><tr><th scope="row">语音校验</th><td>'+esc(voice.reason||'未检测')+'</td></tr><tr><th scope="row">合法 fr-FR 离线语音</th><td>'+(voice.ok?'已就绪，朗读可用':'未检测到，朗读按钮置灰锁定')+'</td></tr></tbody></table></div><p class="tiny muted">存储键：notes、grammarMistakes、unlockedGrammarTopics、practiceRecords、studyProgress、schemaVersion。</p></div>';
+  h+='<div class="card"><h2>语音自检</h2><p class="small">校验项：speechSynthesis 是否存在、voices 是否为空、是否存在 lang=fr-FR、该语音 localService 是否为 true。四项全满足才允许发声，否则不发声、按钮锁定并弹窗提示。</p><div class="row"><button class="btn" type="button" data-act="check-voice">重新检测语音并弹窗说明</button><button class="btn" type="button" data-act="test-voice">试听（走 speakFrench）</button></div></div>';
+  h+='<div class="card"><h2>数据导出 / 导入 / 清空</h2><div class="row"><button class="btn btn-primary" type="button" data-act="export-data">导出全部数据 JSON</button><button class="btn" type="button" data-act="import-data">导入数据 JSON</button><button class="btn btn-danger" type="button" data-act="clear-data">清空全部数据</button></div><p class="tiny muted">导入会校验 schemaVersion，格式不符时回退为默认结构；清空需两步确认。</p></div>';
+  h+='<div class="card"><h2>规则与边界</h2><div class="li">单个知识点固定 7 段顺序：通俗解读、标准规则、变位指引、分类专属小标题、例句 + 逐句解析、专八高频考点 + 易错预警、横向对比表；拓展资源只作第 7 段之后的附属块。</div><div class="li">各分类第 4 段小标题按固定规则区分显示，C / D / E 分类下禁用 A 类专属命名。</div><div class="li">考点层级：【识别考点】阅读看懂即可；【输出必考】改错、翻译、写作要求主动运用。</div><div class="li">参考权威资料：'+esc(REF_BOOKS)+'；全部知识点对标法语专八考试大纲。</div><div class="li">输出边界：不设置独立单词背诵流程、不设置全套变位默写刷题；集中背单词请切换【单词工作台】，系统刷变位请切换【动词变位工作台】。</div></div>';
+  return h;
+}
+
+/* ==================== 事件委托 ==================== */
+function actOf(node){
+  var n=node;
+  while(n&&n!==document.body){
+    if(n.getAttribute&&n.getAttribute('data-act')) return n;
+    n=n.parentNode;
+  }
+  return null;
+}
+document.addEventListener('click',function(ev){
+  var t=actOf(ev.target);
+  if(!t) return;
+  var act=t.getAttribute('data-act'),id=t.getAttribute('data-id'),q,m,k,p;
+  if(act==='modal-cancel'){ closeModal();return; }
+  if(act==='modal-ok'){ var cb=modalCb; if(cb) cb(); return; }
+  if(act==='nav'){ stopTimerIfLeaving(t.getAttribute('data-view')); go(t.getAttribute('data-view')); return; }
+  if(act==='open-point'){ go('detail',id); window.scrollTo(0,0); return; }
+  if(act==='jump-point'){ stopTimerIfLeaving('detail'); go('detail',id); window.scrollTo(0,0); return; }
+  if(act==='anchor'){
+    var a=t.getAttribute('data-anchor'),node=el(a);
+    if(node){ markViewed(currentPointId,a); if(node.scrollIntoView) node.scrollIntoView({block:'start'}); else window.scrollTo(0,node.offsetTop); renderAnchorBar(); renderDoneArea(); }
+    return;
+  }
+  if(act==='mark-done'){
+    var s=studyFor(id).filter(function(x){return /^sec-[1-7]$/.test(x);});
+    if(s.length<7){ toast('需先浏览全部 7 段内容','warn'); return; }
+    if(!isUnlocked(id)){ DB.unlocked.push(id);saveField('unlocked'); }
+    renderDoneArea();toast('已完成学习，对应专题练习已解锁','ok');return;
+  }
+  if(act==='speak'){ speakFrench(t.getAttribute('data-text')||'',0.9);return; }
+  if(act==='mode'){ selectedMode=t.getAttribute('data-mode');render();return; }
+  if(act==='start'){ startQuiz(t.getAttribute('data-mode'),id,null,null);return; }
+  if(act==='answer'){
+    if(quiz.finished) return;
+    quiz.answers[t.getAttribute('data-qid')]=parseInt(t.getAttribute('data-opt'),10);
+    revealQuestion(t.getAttribute('data-qid'));
+    var cnt=el('main').querySelectorAll('[data-act="answer"]').length;
+    if(cnt) updateQuizCounter();
+    return;
+  }
+  if(act==='submit-quiz'){
+    confirmAction('确认交卷','<p>交卷后将记录作答记录并自动把错题入库，未作答题目按错误处理。确认继续吗？</p>',function(){ finishPractice(false); });
+    return;
+  }
+  if(act==='quit-quiz'){
+    confirmAction('退出练习','<p>退出后本次未交卷的作答不会写入作答记录。确认退出吗？</p>',function(){ stopTimer();quiz.active=false;quiz.finished=false;render(); });
+    return;
+  }
+  if(act==='drill-all'){
+    var ids=[];for(k=0;k<DB.mistakes.length;k++){ if(ids.indexOf(DB.mistakes[k].questionId)<0) ids.push(DB.mistakes[k].questionId); }
+    if(!ids.length){ toast('错题本为空，暂无可刷错题','warn');return; }
+    startQuiz('错题专练',null,ids,'单独刷错题');return;
+  }
+  if(act==='drill-due'){
+    var due=[],now=Date.now();
+    for(k=0;k<DB.mistakes.length;k++){ if((DB.mistakes[k].nextReviewTime||0)<=now&&due.indexOf(DB.mistakes[k].questionId)<0) due.push(DB.mistakes[k].questionId); }
+    if(!due.length){ toast('当前没有到期的间隔复习错题','warn');return; }
+    startQuiz('间隔复习',null,due,'错题间隔复习');return;
+  }
+  if(act==='redo'){
+    m=findMistake(id);if(!m) return;
+    if(!isUnlocked(m.grammarId)){ toast('前置学习锁：请先完成该知识点学习','warn');return; }
+    startQuiz('错题重做',null,[m.questionId],'重做错题');return;
+  }
+  if(act==='review-mistake'){
+    m=findMistake(id);if(!m) return;
+    m.reviewCount=(m.reviewCount||0)+1;
+    m.nextReviewTime=Date.now()+reviewGap(m.reviewCount);
+    m.mastery=m.reviewCount>=3?'已掌握':'复习中';
+    saveField('mistakes');render();toast('已记录一次复习，下次复习时间已顺延','ok');return;
+  }
+  if(act==='remove-mistake'){
+    confirmAction('移出错题本','<p>确认把该错题移出错题本吗？此操作需确认后执行。</p>',function(){
+      for(k=0;k<DB.mistakes.length;k++){ if(DB.mistakes[k].mistakeId===id){ DB.mistakes.splice(k,1);break; } }
+      saveField('mistakes');render();toast('已移出错题本','ok');
+    },true);
+    return;
+  }
+  if(act==='export-mistakes'){ exportMistakes();return; }
+  if(act==='res-detail'){
+    var rr=null;for(k=0;k<RESOURCES.length;k++){ if(RESOURCES[k].resourceId===id) rr=RESOURCES[k]; }
+    if(!rr) return;
+    var body='<div class="tbl-wrap"><table class="tbl"><tbody>';
+    var fields=[['resourceId',rr.resourceId],['标题',rr.title],['分类',rr.cat],['简介',rr.intro],['平台',rr.platform],['链接',rr.link],['适用 grammarId',rr.grammarIds.join('、')],['适用题型',rr.examTypes.join('、')],['难度',rr.difficulty],['时长',rr.duration],['推荐理由',rr.reason],['核验状态',rr.verifyStatus],['核验日期',rr.verifyDate]];
+    for(k=0;k<fields.length;k++) body+='<tr><th scope="row">'+esc(fields[k][0])+'</th><td>'+esc(fields[k][1])+'</td></tr>';
+    body+='</tbody></table></div><p class="tiny muted">链接无法核验，使用占位卡片展示，不提供跳转入口。</p>';
+    openModal('视频资源字段详情',body,function(){},'关闭');return;
+  }
+  if(act==='note-save'){ saveNoteFields(id);toast('笔记已保存','ok');return; }
+  if(act==='note-review'){
+    var nn=noteFor(id);nn.reviewCount++;nn.updatedAt=Date.now();saveField('notes');
+    var st=el('noteStatus');if(st) st.textContent='创建 '+fmt(nn.createdAt)+' · 更新 '+fmt(nn.updatedAt)+' · 复习 '+nn.reviewCount+' 次';
+    toast('复习次数已 +1','ok');return;
+  }
+  if(act==='note-search'){
+    var v=(el('noteSearch')&&el('noteSearch').value||'').trim();
+    if(!v){ toast('请输入 grammarId 关键词','warn');return; }
+    if(P_MAP[v]){ go('detail',v); } else toast('未找到该 grammarId','warn');
+    return;
+  }
+  if(act==='relock'){
+    confirmAction('手动上锁','<p>上锁后该专题练习将再次被前置学习锁拦截，笔记与错题不受影响。确认吗？</p>',function(){
+      var idx=DB.unlocked.indexOf(id);if(idx>=0) DB.unlocked.splice(idx,1);
+      saveField('unlocked');render();toast('已重新上锁','ok');
+    },true);
+    return;
+  }
+  if(act==='check-voice'){
+    detectVoice();renderBanner();
+    if(voice.ok) openModal('语音检测通过','<p>'+esc(voice.reason)+'，朗读按钮已解锁。</p>',function(){},'关闭');
+    else showVoiceAlert();
+    return;
+  }
+  if(act==='test-voice'){ speakFrench('Bonjour, voici un exemple de phrase française.',0.9);return; }
+  if(act==='export-data'){
+    var payload={schemaVersion:SCHEMA_VERSION,notes:DB.notes,grammarMistakes:DB.mistakes,unlockedGrammarTopics:DB.unlocked,practiceRecords:DB.practice,studyProgress:DB.study};
+    if(downloadText('法语专八语法工作台数据.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8')) toast('全部数据已导出','ok');
+    return;
+  }
+  if(act==='import-data'){ el('importFile').click();return; }
+  if(act==='clear-data'){
+    doubleConfirm('清空全部数据','<p class="small">将清空康奈尔笔记、错题记录、已解锁标记、作答记录与学习进度。</p>',function(){
+      DB=emptyDB();saveAll();renderBanner();render();toast('数据已清空并回退为默认结构','ok');
+    });
+    return;
+  }
+});
+function updateQuizCounter(){
+  var h=el('main').querySelector('.card-h .muted.small');
+  if(h) h.textContent='共 '+quiz.questions.length+' 题 · 模式：'+quiz.mode+' · 已作答 '+Object.keys(quiz.answers).length+' 题';
+}
+function stopTimerIfLeaving(view){ if(view!=='practice') stopTimer(); }
+function findMistake(id){ for(var k=0;k<DB.mistakes.length;k++){ if(DB.mistakes[k].mistakeId===id) return DB.mistakes[k]; } return null; }
+function saveNoteFields(id){
+  var n=noteFor(id),areas=document.querySelectorAll('[data-note]'),k;
+  for(k=0;k<areas.length;k++){
+    var a=areas[k];
+    if(a.getAttribute('data-grammar')===id){ n[a.getAttribute('data-note')]=a.value; }
+  }
+  n.updatedAt=Date.now();saveField('notes');
+  var st=el('noteStatus');if(st) st.textContent='创建 '+fmt(n.createdAt)+' · 更新 '+fmt(n.updatedAt)+' · 复习 '+n.reviewCount+' 次';
+}
+var noteTimer=null;
+document.addEventListener('input',function(ev){
+  var t=ev.target;
+  if(!t||!t.getAttribute||!t.getAttribute('data-note')) return;
+  var id=t.getAttribute('data-grammar');
+  if(noteTimer) clearTimeout(noteTimer);
+  noteTimer=setTimeout(function(){ saveNoteFields(id); },350);
+});
+document.addEventListener('change',function(ev){
+  var t=ev.target;
+  if(!t||!t.getAttribute) return;
+  var f=t.getAttribute('data-filter');
+  if(f==='cat'){ mfCat=t.value;mfCause='ALL';render(); }
+  else if(f==='cause'){ mfCause=t.value;render(); }
+  else if(t.id==='importFile'&&t.files&&t.files[0]){
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var obj=JSON.parse(String(reader.result));
+        if(!obj||obj.schemaVersion!==SCHEMA_VERSION){ toast('导入失败：schemaVersion 不匹配或文件损坏，已保留原数据','err');return; }
+        DB=emptyDB();
+        DB.notes=(obj.notes&&typeof obj.notes==='object')?obj.notes:{};
+        DB.mistakes=Object.prototype.toString.call(obj.grammarMistakes)==='[object Array]'?obj.grammarMistakes:[];
+        DB.unlocked=Object.prototype.toString.call(obj.unlockedGrammarTopics)==='[object Array]'?obj.unlockedGrammarTopics:[];
+        DB.practice=Object.prototype.toString.call(obj.practiceRecords)==='[object Array]'?obj.practiceRecords:[];
+        DB.study=(obj.studyProgress&&typeof obj.studyProgress==='object')?obj.studyProgress:{};
+        saveAll();renderBanner();render();toast('数据导入成功','ok');
+      }catch(e){ toast('导入失败：文件不是合法 JSON，已回退保留原数据','err'); }
+    };
+    reader.onerror=function(){ toast('导入失败：无法读取文件','err'); };
+    try{ reader.readAsText(t.files[0]); }catch(e){ toast('导入失败：无法读取文件','err'); }
+    t.value='';
+  }
+});
+window.addEventListener('scroll',function(){ checkViewed(); },false);
+window.addEventListener('error',function(e){ if(e&&e.message) toast('运行提示：'+e.message,'err'); });
+
+/* ==================== 初始化 ==================== */
+function init(){
+  try{
+    loadDB();
+    detectVoice();
+    renderNav();renderBanner();render();
+    if('speechSynthesis' in window){
+      try{ window.speechSynthesis.onvoiceschanged=function(){ detectVoice();renderBanner();if(currentView==='detail'||currentView==='settings') render(); }; }catch(e){}
+      setTimeout(function(){ if(!voice.ok){ detectVoice();renderBanner(); } },1500);
+    }
+    setTimeout(function(){ if(!voice.ok&&!voiceAlerted){ voiceAlerted=true;showVoiceAlert(); } },400);
+  }catch(err){
+    el('main').innerHTML=errorState(err&&err.message?err.message:'初始化异常');
+    showLoading(false);
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法语专八单词专项工作台 v2.0</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ============ 顶部栏 ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">FR</div>
+      <div class="brand-text">
+        <h1>法语专八单词专项工作台</h1>
+        <span class="brand-sub">v2.0 增强版 · 聚焦单词备考</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="voiceBadge" class="voice-badge voice-checking" title="法语语音状态">
+        <span class="dot"></span><span id="voiceBadgeText">正在检测法语语音…</span>
+      </div>
+      <label class="switch-wrap" title="自测模式：隐藏释义与解析">
+        <input type="checkbox" id="selfTestToggle">
+        <span class="switch"></span><span>自测模式</span>
+      </label>
+      <button class="btn btn-ghost" id="btnReportTop">学习报告</button>
+      <button class="btn btn-ghost" id="btnDataTop">设置</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============ 侧边导航（仅保留单词备考相关模块） ============ -->
+    <nav class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-title">单词备考</div>
+        <button class="nav-item active" data-view="learn"><span class="ni">📘</span>单词学习</button>
+        <button class="nav-item" data-view="practice"><span class="ni">✍️</span>单词练习</button>
+        <button class="nav-item" data-view="synonymy"><span class="ni">🔍</span>近义词专项练习</button>
+        <button class="nav-item" data-view="groups"><span class="ni">🗂️</span>分组管理</button>
+        <button class="nav-item" data-view="review"><span class="ni">🔁</span>复习队列</button>
+        <button class="nav-item" data-view="wordbook"><span class="ni">📕</span>单词本</button>
+        <button class="nav-item" data-view="mistakes"><span class="ni">📌</span>错题本</button>
+        <button class="nav-item" data-view="game"><span class="ni">🎮</span>单词闯关</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">语境巩固</div>
+        <button class="nav-item" data-view="essaygen"><span class="ni">🧩</span>串词成文</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">系统</div>
+        <button class="nav-item" data-view="report"><span class="ni">📊</span>学习报告</button>
+        <button class="nav-item" data-view="voice"><span class="ni">⚙️</span>设置与发音自检</button>
+      </div>
+    </nav>
+
+    <main class="main" id="main">
+
+      <!-- 单词学习 -->
+      <section class="view active" id="view-learn">
+        <div class="view-head">
+          <div>
+            <h2>单词学习</h2>
+            <p class="muted" id="learnMeta">正在加载词库…</p>
+          </div>
+          <div class="head-tools">
+            <button class="btn btn-ghost" id="btnPrevWord">← 上一词</button>
+            <button class="btn btn-ghost" id="btnNextWord">下一词 →</button>
+            <button class="btn btn-ghost" id="btnSpeakWord">🔊 朗读</button>
+            <button class="btn btn-ghost" id="btnSpeakSlow">🐢 慢速</button>
+          </div>
+        </div>
+        <div class="progress-strip">
+          <div class="prog-info"><span id="progGroup">分组一</span><span id="progCount">0 / 0</span></div>
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+          <div class="prog-dots" id="progDots"></div>
+        </div>
+        <div id="wordCardHost"></div>
+        <div class="mark-bar">
+          <button class="mark-btn mastered" data-mark="mastered"><span class="mk-key">1</span>✅ 已掌握</button>
+          <button class="mark-btn unsure" data-mark="unsure"><span class="mk-key">2</span>❓ 不会 / 不熟</button>
+          <button class="mark-btn review" data-mark="review"><span class="mk-key">3</span>🔁 待复习</button>
+        </div>
+        <div class="shortcut-hint">快捷键：<kbd>1</kbd> 已掌握 · <kbd>2</kbd> 不会/不熟 · <kbd>3</kbd> 待复习 · <kbd>←</kbd> 上一词 · <kbd>→</kbd> 下一词 · <kbd>空格</kbd> 朗读</div>
+      </section>
+
+      <!-- 单词练习 -->
+      <section class="view" id="view-practice">
+        <div class="view-head"><div><h2>单词练习</h2><p class="muted" id="practiceHint">完成当前分组单词学习后解锁。</p></div>
+          <div class="head-tools">
+            <button class="btn btn-primary" id="btnSynEntry">🔍 近义词专项练习</button>
+            <button class="btn btn-ghost" id="btnPracticeMistakes">只练错题</button>
+            <button class="btn btn-ghost" id="btnPracticeRestart">重新练本组</button>
+          </div>
+        </div>
+        <div id="practiceHost"></div>
+      </section>
+
+      <!-- 近义词专项练习 -->
+      <section class="view" id="view-synonymy">
+        <div class="view-head"><div><h2>近义词专项练习</h2><p class="muted" id="synHint">素材取自当日 / 本组学习词及其近义词字段；受分组解锁约束。</p></div>
+          <div class="head-tools">
+            <button class="btn btn-ghost" id="btnSynMistakes">只练近义词错题</button>
+            <button class="btn btn-ghost" id="btnSynRestart">重新练本组</button>
+            <button class="btn btn-ghost" id="btnSynBack">返回单词练习</button>
+          </div>
+        </div>
+        <div id="synHost"></div>
+      </section>
+
+      <!-- 分组管理 -->
+      <section class="view" id="view-groups">
+        <div class="view-head"><div><h2>分组管理</h2><p class="muted">完成本组全部单词判定后解锁配套练习；可新建、重命名、调整顺序。</p></div>
+          <div class="head-tools"><button class="btn btn-primary" id="btnAddGroup">＋ 新建分组</button></div>
+        </div>
+        <div id="groupList" class="card-grid"></div>
+      </section>
+
+      <!-- 复习队列 -->
+      <section class="view" id="view-review">
+        <div class="view-head"><div><h2>间隔复习队列</h2><p class="muted">unsure 高频 · review 周期 · mastered 低频；到期词优先推送。</p></div>
+          <div class="head-tools">
+            <div class="seg" id="reviewSeg"><button class="seg-btn active" data-mode="today">今日复习</button><button class="seg-btn" data-mode="all">全部到期</button></div>
+          </div>
+        </div>
+        <div id="reviewList" class="list"></div>
+      </section>
+
+      <!-- 单词本（含生词本） -->
+      <section class="view" id="view-wordbook">
+        <div class="view-head"><div><h2>单词本 / 生词本</h2><p class="muted">支持法语/中文搜索、筛选、unsure 自动同步、手动新增、收藏、导出与批量清除。</p></div>
+          <div class="head-tools">
+            <button class="btn btn-ghost" id="btnAddManual">＋ 手动新增生词</button>
+            <button class="btn btn-ghost" id="btnClearMarks">批量清除标记</button>
+            <button class="btn btn-ghost" id="btnExportVocab">⬇ 导出词汇表</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="wbSearch" class="input" placeholder="搜索法语拼写或中文释义…">
+          <div class="seg" id="wbFilter">
+            <button class="seg-btn active" data-filter="all">全部单词</button>
+            <button class="seg-btn" data-filter="fav">收藏单词</button>
+            <button class="seg-btn" data-filter="unsure">未掌握</button>
+            <button class="seg-btn" data-filter="mastered">已掌握</button>
+          </div>
+        </div>
+        <div id="wordbookList" class="list"></div>
+      </section>
+
+      <!-- 错题本 -->
+      <section class="view" id="view-mistakes">
+        <div class="view-head"><div><h2>错题本</h2><p class="muted">练习与近义词专项错题自动归集并绑定单词卡片，支持一键跳转复盘。</p></div></div>
+        <div id="mistakeList" class="list"></div>
+      </section>
+
+      <!-- 单词闯关游戏 -->
+      <section class="view" id="view-game">
+        <div class="view-head"><div><h2>单词闯关游戏</h2><p class="muted">仅保留单词题型：看法语选中文释义、听音辨词、法语拼写挑战；题目取自当日学习单词。</p></div>
+          <div class="head-tools"><button class="btn btn-primary" id="btnGameStart">开始闯关</button></div>
+        </div>
+        <div id="gameHost"><div class="empty">点击「开始闯关」生成学习报告。</div></div>
+      </section>
+
+      <!-- 串词成文（强制保留：原逻辑不动） -->
+      <section class="view" id="view-essaygen">
+        <div class="view-head"><div><h2>串词成文</h2><p class="muted">选取当日学习词，生成专八难度短篇；全文朗读、逐句跟读、点击单词弹窗释义/搭配/发音。</p></div>
+          <div class="head-tools">
+            <button class="btn btn-primary" id="btnGenEssay">生成短文</button>
+            <button class="btn btn-ghost speak-btn" data-speak="essayText">🔊 全文朗读</button>
+          </div>
+        </div>
+        <div id="essayGenHost"><div class="empty">点击「生成短文」开始，使用当日学习词生成语境短文。</div></div>
+      </section>
+
+      <!-- 学习报告（精简为单词维度） -->
+      <section class="view" id="view-report">
+        <div class="view-head"><div><h2>学习报告</h2><p class="muted">仅统计单词备考维度：判定状态、到期复习、收藏与本组解锁状态。</p></div>
+          <div class="head-tools"><button class="btn btn-ghost" id="btnReportRefresh">刷新报告</button></div>
+        </div>
+        <div id="reportHost"></div>
+      </section>
+
+      <!-- 设置与发音自检（含 JSON 导入导出与存储键说明） -->
+      <section class="view" id="view-voice">
+        <div class="view-head"><div><h2>设置与发音自检</h2><p class="muted">语音检测、测试句试听、重新检测、自测模式、JSON 导入导出与本地存储键说明。</p></div>
+          <div class="head-tools"><button class="btn btn-primary" id="btnRecheckVoice">🔄 重新检测法语语音</button></div>
+        </div>
+        <div id="voicePanel"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="modalRoot" class="modal-root hidden"></div>
+<div id="toastRoot" class="toast-root"></div>
+
+<!-- ============ 首次引导 ============ -->
+<div id="onboarding" class="onboard hidden">
+  <div class="onboard-card">
+    <h3>欢迎使用法语专八单词专项工作台</h3>
+    <p>这是一个仅服务法语专八单词备考的专项工具，开始之前请了解以下规则：</p>
+    <ul>
+      <li><b>词库排序</b>：专八真题高频词 ＞ 专八大纲必考词 ＞ 真题必要补充专四词。</li>
+      <li><b>卡片字段</b>：卡头展示拼写、音标、词性；字段区依次为释义、例句、解析、固定搭配、介词搭配、短语用法、近义词、反义词、易混辨析、专八考察形式。</li>
+      <li><b>标记按钮</b>：✅ 已掌握（低频复习）· ❓ 不会/不熟（进生词本、高频复习）· 🔁 待复习（周期推送），点击后自动跳下一词。</li>
+      <li><b>上一词 / 下一词</b>：上一词只回退展示、保留标记；下一词记录「已浏览未判定」，不覆盖已有标记。</li>
+      <li><b>分组解锁</b>：本组全部单词至少判定一次后，单词练习与近义词专项练习才会解锁。</li>
+      <li><b>发音</b>：仅使用本地法语离线语音（fr-FR 优先）；未检测到时锁定朗读，不阻断浏览与标记。</li>
+    </ul>
+    <div class="onboard-foot"><button class="btn btn-primary" id="btnOnboardClose">开始学习</button></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
